@@ -1,6 +1,6 @@
 # hammadkhann.github.io
 
-Personal site for Muhammad Hammad Khan, Senior Agentic AI Engineer. Static HTML, CSS and vanilla JavaScript. Serve the repository root; there is no build step.
+Personal site for Muhammad Hammad Khan, Senior Agentic AI Engineer. The homepage is the shader and type design. Static HTML, CSS and vanilla JavaScript. Serve the repository root; there is no build step.
 
 GitHub Pages: deploy from the `main` branch, root folder. The live URL is https://hammadkhann.github.io.
 
