@@ -4,12 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Muhammad Hammad Khan · Senior Agentic AI Engineer</title>
-    <meta name="description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search, recommendation, and agent systems, from FetchSky and Alibaba Group to Expedia Group." />
+    <meta name="description" content="Muhammad Hammad Khan builds AI agents, and the search and ranking systems that decide what they find and recommend. Alibaba Group, Huawei, Cookpad, Flo Health, Expedia Group." />
     <meta property="og:title" content="Muhammad Hammad Khan" />
-    <meta property="og:description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search, recommendation, and agent systems, from FetchSky and Alibaba Group to Expedia Group." />
+    <meta property="og:description" content="Muhammad Hammad Khan builds AI agents, and the search and ranking systems that decide what they find and recommend." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://hammadkhann.github.io/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
     <meta name="theme-color" content="#24180f" />
     <meta property="og:url" content="https://hammadkhann.github.io/" />
     <meta property="og:image" content="https://hammadkhann.github.io/og.jpg" />
@@ -17,7 +18,7 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Muhammad Hammad Khan" />
-    <meta name="twitter:description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search, recommendation, and agent systems, from FetchSky and Alibaba Group to Expedia Group." />
+    <meta name="twitter:description" content="Muhammad Hammad Khan builds AI agents, and the search and ranking systems that decide what they find and recommend." />
     <meta name="twitter:image" content="https://hammadkhann.github.io/og.jpg" />
     <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin />
@@ -25,251 +26,280 @@
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    
+
     <header class="top">
       <a class="mark" href="/">Muhammad Hammad Khan</a>
-      <nav>
+      <nav aria-label="Primary">
         <a href="#map">Map</a>
         <a href="#start">Start</a>
         <a href="#work">Work</a>
-        <a href="#experience">Experience</a>
-        <a href="#writing">Writing</a>
+        <a href="#experience">Jobs</a>
+        <a href="#writing">Posts</a>
       </nav>
     </header>
 
     <main id="main">
-      
       <section class="hero" id="hero">
         <canvas id="mesh" aria-hidden="true"></canvas>
+        <canvas id="field" aria-hidden="true"></canvas>
         <div class="hero-copy">
           <p class="role">Senior Agentic AI Engineer, London</p>
           <h1 id="kinetic">Muhammad Hammad Khan</h1>
-          <p class="intro">Search, recommendation, and agent systems, across FetchSky, Alibaba Group, Huawei, Cookpad, Flo Health, and Expedia Group.</p>
-          <p class="hint">Move the pointer or a finger. The field and the name follow.</p>
+          <p class="intro">I build AI agents, and the search and ranking systems that decide what they find and recommend.</p>
+          <p class="path">Alibaba Group, Huawei, Cookpad, Flo Health, Expedia Group.</p>
+          <p class="hint">Move across the field. The points of the work follow.</p>
         </div>
       </section>
 
-    <section class="map" id="map">
-      <div class="map-inner">
-        <h2>Map</h2>
-        <p class="hint">Drag to turn the map. Tap a topic. Matching work comes forward, and the list below links to it.</p>
-        <canvas id="space" aria-label="Map of roles, projects, posts, and topics. Drag to turn. Tap a point to name it."></canvas>
-        <div class="chips" role="group" aria-label="Topics">
-          <button type="button" data-chip="retrieval" aria-pressed="false">retrieval</button>
-          <button type="button" data-chip="ranking" aria-pressed="false">ranking</button>
-          <button type="button" data-chip="agents" aria-pressed="false">agents</button>
-          <button type="button" data-chip="post-training" aria-pressed="false">LLM post-training</button>
-          <button type="button" data-chip="recommendation" aria-pressed="false">recommendation</button>
+      <section class="map" id="map">
+        <div class="map-inner">
+          <h2>Map</h2>
+          <p class="hint">Drag to turn the map. Choose a topic. Matching work comes forward, and the list below links to it.</p>
+          <canvas id="space" aria-label="Map of roles, projects, posts, and topics. Drag to turn. Tap a point to name it."></canvas>
+          <div class="chips" role="group" aria-label="Topics">
+            <button type="button" data-chip="retrieval" aria-pressed="false">retrieval</button>
+            <button type="button" data-chip="ranking" aria-pressed="false">ranking</button>
+            <button type="button" data-chip="agents" aria-pressed="false">agents</button>
+            <button type="button" data-chip="post-training" aria-pressed="false">post-training</button>
+            <button type="button" data-chip="recommendation" aria-pressed="false">recommendation</button>
+          </div>
+          <ol class="hits" id="hits">
+            <li data-tags="recommendation"><a href="#job-fetchsky">FetchSky</a></li>
+            <li data-tags="retrieval ranking recommendation"><a href="#job-alibaba">Alibaba Group</a></li>
+            <li data-tags="recommendation"><a href="#job-huawei">Huawei</a></li>
+            <li data-tags="retrieval ranking recommendation"><a href="#job-cookpad">Cookpad</a></li>
+            <li data-tags=""><a href="#job-flo">Flo Health</a></li>
+            <li data-tags="ranking agents post-training"><a href="#job-expedia">Expedia Group</a></li>
+            <li data-tags="retrieval ranking"><a href="#work-colbert">ColBERT dissertation</a></li>
+            <li data-tags="ranking recommendation"><a href="#work-boost">Learning to Boost</a></li>
+            <li data-tags="retrieval"><a href="#work-diet">Diet-label classifier</a></li>
+            <li data-tags="retrieval ranking"><a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" rel="noopener noreferrer">Neural-IR Models</a></li>
+            <li data-tags="agents"><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering</a></li>
+          </ol>
         </div>
-        <ol class="hits" id="hits">
-          <li data-tags="recommendation"><a href="#job-fetchsky">FetchSky</a></li>
-          <li data-tags="retrieval ranking recommendation"><a href="#job-alibaba">Alibaba Group</a></li>
-          <li data-tags="recommendation"><a href="#job-huawei">Huawei</a></li>
-          <li data-tags="retrieval ranking recommendation"><a href="#job-cookpad">Cookpad</a></li>
-          <li data-tags=""><a href="#job-flo">Flo Health</a></li>
-          <li data-tags="ranking agents post-training"><a href="#job-expedia">Expedia Group</a></li>
-          <li data-tags="retrieval ranking"><a href="#work-colbert">ColBERT dissertation</a></li>
-          <li data-tags="ranking recommendation"><a href="#work-boost">Learning to Boost</a></li>
-          <li data-tags="retrieval"><a href="#work-diet">Diet-label classifier</a></li>
-          <li data-tags="retrieval ranking"><a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" rel="noopener noreferrer">Neural-IR Models</a></li>
-          <li data-tags="agents"><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering</a></li>
+      </section>
+
+      <section class="section" id="start">
+        <h2>Start here</h2>
+        <ol class="starts">
+          <li><a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Learning to Boost</a><span>I wrote this for the Cookpad engineering blog on 12 Dec 2022.</span></li>
+          <li><a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost" rel="noopener noreferrer">ColBERT [CLS] dissertation code</a><span>The public repository for the Glasgow MSc project.</span></li>
+          <li><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering: What Actually Works After Hundreds of Sessions</a><span>Substack, 12 Feb 2026.</span></li>
         </ol>
-      </div>
-    </section>
+      </section>
 
-    <section class="section" id="start">
-      <h2>Start here</h2>
-      <ol class="starts">
-        <li><a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Learning to Boost</a><span>Cookpad engineering blog, 12 Dec 2022. External.</span></li>
-        <li><a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost" rel="noopener noreferrer">ColBERT [CLS] dissertation code</a><span>Public repository for the MSc project. External.</span></li>
-        <li><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering: What Actually Works After Hundreds of Sessions</a><span>Substack, 12 Feb 2026. External.</span></li>
-      </ol>
-    </section>
+      <section class="section" id="now">
+        <h2>Now</h2>
+        <p>I am a Senior Agentic AI Engineer at Expedia Group in London. I post-train and evaluate EG-LLM, and I work on agent evaluation and lodging search ranking.</p>
+      </section>
 
-    <section class="section" id="now">
-      <h2>Now</h2>
-      <p>I am a Senior Agentic AI Engineer at Expedia Group in London. My work is agent systems, evaluation, and search ranking.</p>
-    </section>
+      <section class="section" id="work">
+        <h2>Selected work</h2>
+        <article class="case" id="work-colbert">
+          <p class="meta">University of Glasgow · 2021–2022</p>
+          <h3>Effective [CLS] token representation for ColBERT</h3>
+          <p>ColBERT stores one vector per token, so the index is much larger than one vector per passage. I trained the [CLS] vector to carry the ranking signal, including a multi-task loss, and scored passages with that vector alone.</p>
+          <p>On TREC 2019, CLS-only nDCG@10 rose from 0.485 to 0.578. On TREC 2020 it rose from 0.435 to 0.581. Full late-interaction ranking fell. The notebooks and code are public.</p>
 
-    <section class="section" id="work">
-      <h2>Selected work</h2>
-      <article class="case" id="work-colbert">
-        <p class="meta">University of Glasgow · 2021–2022</p>
-        <h3>Effective [CLS] token representation for ColBERT</h3>
-        <p><strong>Problem.</strong> ColBERT stores one vector per token. That index is much larger than a single vector per passage.</p>
-        <p><strong>Decision.</strong> I trained the [CLS] vector to carry the ranking signal, including a multi-task loss, and scored passages with that vector alone.</p>
-        <p><strong>Result.</strong> On TREC 2019, CLS-only nDCG@10 rose from 0.485 to 0.578. On TREC 2020 it rose from 0.435 to 0.581. Full late-interaction ranking fell. The notebooks and code are public.</p>
-        
-        <figure class="fig">
-          <svg viewBox="0 0 640 280" role="img" aria-labelledby="cls-title cls-desc">
-            <title id="cls-title">CLS-only nDCG at 10 on TREC 2019 and TREC 2020</title>
-            <desc id="cls-desc">ColBERT CLS scored 0.485 on TREC 2019 and 0.435 on TREC 2020. The multi-task CLS model scored 0.578 and 0.581.</desc>
-            <text x="16" y="28" class="svg-label">nDCG@10, CLS vector only</text>
-            <text x="16" y="78">TREC 2019</text>
-            <rect x="150" y="58" width="194" height="18" class="bar-base"></rect>
-            <text x="350" y="72">ColBERT 0.485</text>
-            <rect x="150" y="82" width="231" height="18" class="bar-hot"></rect>
-            <text x="387" y="96">Multi-task 0.578</text>
-            <text x="16" y="158">TREC 2020</text>
-            <rect x="150" y="138" width="174" height="18" class="bar-base"></rect>
-            <text x="330" y="152">ColBERT 0.435</text>
-            <rect x="150" y="162" width="232" height="18" class="bar-hot"></rect>
-            <text x="388" y="176">Multi-task 0.581</text>
-            <text x="16" y="230" class="svg-note">Bar length is the score times 400. Full late-interaction nDCG@10 fell from 0.720 to 0.640 on TREC 2019.</text>
-          </svg>
-          <figcaption>Redrawn from the evaluation tables in <a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost/blob/main/Neural_Reranking(RD3).ipynb" rel="noopener noreferrer">Neural_Reranking(RD3).ipynb</a>. Scores are the notebook values, rounded to three decimals.</figcaption>
-        </figure>
+          <figure class="fig">
+            <svg viewBox="0 0 640 268" font-size="14" role="img" aria-labelledby="cls-title cls-desc">
+              <title id="cls-title">CLS-only nDCG at 10 on TREC 2019 and TREC 2020</title>
+              <desc id="cls-desc">ColBERT CLS scored 0.485 on TREC 2019 and 0.435 on TREC 2020. The multi-task CLS model scored 0.578 and 0.581.</desc>
+              <text x="16" y="28">nDCG@10, CLS vector only</text>
+              <text x="16" y="78">TREC 2019</text>
+              <rect x="150" y="58" width="194" height="18" class="bar-base"></rect>
+              <text x="350" y="72">ColBERT 0.485</text>
+              <rect x="150" y="82" width="231" height="18" class="bar-hot"></rect>
+              <text x="387" y="96">Multi-task 0.578</text>
+              <text x="16" y="158">TREC 2020</text>
+              <rect x="150" y="138" width="174" height="18" class="bar-base"></rect>
+              <text x="330" y="152">ColBERT 0.435</text>
+              <rect x="150" y="162" width="232" height="18" class="bar-hot"></rect>
+              <text x="388" y="176">Multi-task 0.581</text>
+              <text x="16" y="222" class="svg-note">Bar length is the score times 400.</text>
+              <text x="16" y="246" class="svg-note">Full late-interaction nDCG@10 fell from 0.720 to 0.640 on TREC 2019.</text>
+            </svg>
+            <figcaption>Redrawn from the evaluation tables in <a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost/blob/main/Neural_Reranking(RD3).ipynb" rel="noopener noreferrer">Neural_Reranking(RD3).ipynb</a>. Scores are the notebook values, rounded to three decimals.</figcaption>
+          </figure>
 
-        <p><a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost" rel="noopener noreferrer">Repository</a> · External</p>
-      </article>
-      <article class="case" id="work-boost">
-        <p class="meta">Cookpad · 2022</p>
-        <h3>Learning to Boost</h3>
-        <p><strong>Problem.</strong> Cookpad set Elasticsearch boosts by hand. The same recipe search runs in tens of countries, and the signals include title, ingredients, quality, and freshness.</p>
-        <p><strong>Decision.</strong> I built judgment lists from clicks on the top 100 queries, turned preferred recipes into pairs, and learned non-negative boost weights with logistic regression.</p>
-        <p><strong>Result.</strong> The method is written up on the Cookpad engineering blog. Training used 80 of those queries. The other 20 were held out. Offline checks used AUC, precision, and recall. Online checks used click-through and session success in an A/B test.</p>
-        
-        <figure class="fig">
-          <svg viewBox="0 0 640 168" role="img" aria-labelledby="boost-title boost-desc">
-            <title id="boost-title">Learning to Boost steps</title>
-            <desc id="boost-desc">Clicks become judgment lists for the top 100 queries, then preference pairs, then a logistic regression whose weights become Elasticsearch boosts.</desc>
-            <rect x="8" y="36" width="112" height="64" class="box"></rect>
-            <text x="64" y="64" text-anchor="middle">Clicks</text>
-            <text x="64" y="84" text-anchor="middle" class="svg-note">top 100 queries</text>
-            <rect x="136" y="36" width="112" height="64" class="box"></rect>
-            <text x="192" y="64" text-anchor="middle">Judgment</text>
-            <text x="192" y="84" text-anchor="middle">lists</text>
-            <rect x="264" y="36" width="112" height="64" class="box"></rect>
-            <text x="320" y="74" text-anchor="middle">Pairs</text>
-            <rect x="392" y="36" width="112" height="64" class="box"></rect>
-            <text x="448" y="64" text-anchor="middle">Logistic</text>
-            <text x="448" y="84" text-anchor="middle">regression</text>
-            <rect x="520" y="36" width="112" height="64" class="box"></rect>
-            <text x="576" y="64" text-anchor="middle">Boost</text>
-            <text x="576" y="84" text-anchor="middle">weights</text>
-            <path d="M120 68 H136 M248 68 H264 M376 68 H392 M504 68 H520" class="arrow"></path>
-            <text x="8" y="140" class="svg-note">80 queries trained the weights. 20 queries were held out.</text>
-          </svg>
-          <figcaption>Redrawn from the process in <a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Learning to Boost</a>, Cookpad engineering blog, 12 Dec 2022.</figcaption>
-        </figure>
+          <p><a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost" rel="noopener noreferrer">Repository</a></p>
+        </article>
 
-        <p><a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Read the post</a> · External</p>
-      </article>
-      <article class="case" id="work-diet">
-        <p class="meta">Hugging Face · 2023</p>
-        <h3>Negation categories classifier</h3>
-        <p><strong>Problem.</strong> A recipe needs one diet label from its text.</p>
-        <p><strong>Decision.</strong> I trained a SetFit classifier with few-shot contrastive learning and a classification head, and published the model.</p>
-        <p><strong>Result.</strong> The public model returns one of five labels: dairy-free, gluten-free, nut-free, soy-free, or vegan. The model card lists Spanish as the language. It does not publish an accuracy score.</p>
-        
-        <figure class="fig">
-          <svg viewBox="0 0 640 150" role="img" aria-labelledby="diet-title diet-desc">
-            <title id="diet-title">Five labels on the published classifier</title>
-            <desc id="diet-desc">The model card lists dairy-free, gluten-free, nut-free, soy-free, and vegan.</desc>
-            <rect x="8" y="28" width="116" height="52" class="box"></rect>
-            <text x="66" y="60" text-anchor="middle">dairy-free</text>
-            <rect x="136" y="28" width="116" height="52" class="box"></rect>
-            <text x="194" y="60" text-anchor="middle">gluten-free</text>
-            <rect x="264" y="28" width="116" height="52" class="box"></rect>
-            <text x="322" y="60" text-anchor="middle">nut-free</text>
-            <rect x="392" y="28" width="116" height="52" class="box"></rect>
-            <text x="450" y="60" text-anchor="middle">soy-free</text>
-            <rect x="520" y="28" width="112" height="52" class="box"></rect>
-            <text x="576" y="60" text-anchor="middle">vegan</text>
-            <text x="8" y="118" class="svg-note">SetFit classifier. Language tag on the card: Spanish. No accuracy is published.</text>
-          </svg>
-          <figcaption>Labels taken from the <a href="https://huggingface.co/mhammadkhan/negation-categories-classifier" rel="noopener noreferrer">model card</a> for mhammadkhan/negation-categories-classifier.</figcaption>
-        </figure>
+        <article class="case" id="work-boost">
+          <p class="meta">Cookpad · 2022</p>
+          <h3>Learning to Boost</h3>
+          <p>Cookpad set Elasticsearch boosts by hand. Recipe search runs in tens of countries, and the signals include title, ingredients, quality, and freshness. I built judgment lists from search interactions on the top 100 queries, turned preferred recipes into pairs, and learned non-negative boost weights with logistic regression.</p>
+          <p>The method is on the Cookpad engineering blog. I trained on 80 of those queries and held out the other 20. Offline checks used AUC, precision, and recall. Online checks used click-through and session success in an A/B test.</p>
 
-        <p><a href="https://huggingface.co/mhammadkhan/negation-categories-classifier" rel="noopener noreferrer">Model card</a> · External</p>
-      </article>
-    </section>
+          <figure class="fig">
+            <svg viewBox="0 0 640 312" font-size="14" role="img" aria-labelledby="boost-title boost-desc">
+              <title id="boost-title">Learning to Boost process from the Cookpad post</title>
+              <desc id="boost-desc">Data collection, feature parsing, model training, and evaluation. Top 100 queries become judgment lists, then pairs, then non-negative logistic regression weights used as Elasticsearch boosts. 80 queries trained the model and 20 were held out.</desc>
+              <text x="16" y="28">Figure 3 steps, redrawn</text>
+              <rect x="16" y="44" width="140" height="52" class="box"></rect>
+              <text x="86" y="66" text-anchor="middle">Data</text>
+              <text x="86" y="84" text-anchor="middle">collection</text>
+              <rect x="172" y="44" width="140" height="52" class="box"></rect>
+              <text x="242" y="66" text-anchor="middle">Feature</text>
+              <text x="242" y="84" text-anchor="middle">parsing</text>
+              <rect x="328" y="44" width="140" height="52" class="box"></rect>
+              <text x="398" y="66" text-anchor="middle">Model</text>
+              <text x="398" y="84" text-anchor="middle">training</text>
+              <rect x="484" y="44" width="140" height="52" class="box"></rect>
+              <text x="554" y="74" text-anchor="middle">Evaluation</text>
+              <path d="M156 70 H172 M312 70 H328 M468 70 H484" class="arrow"></path>
+              <text x="16" y="128">What I ran at Cookpad</text>
+              <rect x="16" y="144" width="112" height="64" class="box"></rect>
+              <text x="72" y="170" text-anchor="middle">Top 100</text>
+              <text x="72" y="188" text-anchor="middle">queries</text>
+              <rect x="144" y="144" width="112" height="64" class="box"></rect>
+              <text x="200" y="170" text-anchor="middle">Judgment</text>
+              <text x="200" y="188" text-anchor="middle">lists</text>
+              <rect x="272" y="144" width="112" height="64" class="box"></rect>
+              <text x="328" y="180" text-anchor="middle">Pairs</text>
+              <rect x="400" y="144" width="112" height="64" class="box"></rect>
+              <text x="456" y="170" text-anchor="middle">Logistic</text>
+              <text x="456" y="188" text-anchor="middle">regression</text>
+              <rect x="528" y="144" width="96" height="64" class="box"></rect>
+              <text x="576" y="170" text-anchor="middle">Boost</text>
+              <text x="576" y="188" text-anchor="middle">weights</text>
+              <path d="M128 176 H144 M256 176 H272 M384 176 H400 M512 176 H528" class="arrow"></path>
+              <text x="16" y="236" class="svg-note">Judgment lists ordered recipes by success rate.</text>
+              <text x="16" y="256" class="svg-note">Pairs kept the higher recipe as preferred.</text>
+              <text x="16" y="276" class="svg-note">Features came from Elasticsearch explain output.</text>
+              <text x="16" y="296" class="svg-note">Weights stayed non-negative. 80 queries trained; 20 held out.</text>
+            </svg>
+            <figcaption>Redrawn from Figure 3 and the Cookpad procedure in <a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Learning to Boost</a>, 12 Dec 2022. The post names the steps and the 80/20 split. It does not publish metric scores.</figcaption>
+          </figure>
 
-    <section class="section" id="experience">
-      <h2>Experience</h2>
-      <ol class="jobs">
-        <li id="job-expedia">
-          <p class="meta">Jun 2025 – present · London</p>
-          <h3>Expedia Group</h3>
-          <p>Machine Learning Scientist III, Agentic AI Experiences</p>
-          <p>I own post-training and evaluation of EG-LLM, Expedia’s first in-house lodging model: continued pre-training, SFT, DPO and model merging.</p>
-          <p>I built LLM-as-Judge evaluation and trace analysis for agent products. I shipped a cross-property memory service for an AI travel assistant. I also worked on lodging search ranking. I won the 2025 Expedia Group Global Hackathon.</p>
-        </li>
-        <li id="job-flo">
-          <p class="meta">Sep 2023 – May 2025 · London</p>
-          <h3>Flo Health</h3>
-          <p>Senior Machine Learning Engineer</p>
-          <p>I built deep-learning lifetime-value models. Weighted MAPE fell 11% on Android country cohorts and 29% on web campaign spend.</p>
-        </li>
-        <li id="job-cookpad">
-          <p class="meta">Jan 2022 – Sep 2023 · Bristol</p>
-          <h3>Cookpad</h3>
-          <p>Machine Learning Engineer, Search and Recommendation</p>
-          <p>I worked on Learning to Boost and published the method. I shipped two-stage recipe recommendations.</p>
-          <p>I trained multilingual SPLADE for low-hit queries. I used GPT-3.5 to extract ingredients, tools and dishes from recipes and queries.</p>
-        </li>
-        <li id="job-huawei">
-          <p class="meta">Sep 2021 – Dec 2021 · London</p>
-          <h3>Huawei Technologies R&amp;D UK</h3>
-          <p>ML Engineer, Recommendation Systems · part-time contract</p>
-          <p>I built a lift model for similar-app recommendations in AppGallery’s Guess You Like module in Europe.</p>
-        </li>
-        <li id="job-alibaba">
-          <p class="meta">Dec 2018 – Aug 2021 · Karachi</p>
-          <h3>Alibaba Group</h3>
-          <p>Senior Data Scientist, Search and Recommendation</p>
-          <p>I led a team of 3. Storefront ranking raised click-through 16%. Home-page learning-to-rank raised click-through 20% and GMV 5%.</p>
-          <p>Personalised recall cut the no-result rate 20%. Query rewrite cut it a further 24%.</p>
-        </li>
-        <li id="job-fetchsky">
-          <p class="meta">Jun 2018 – Dec 2018 · Karachi</p>
-          <h3>FetchSky</h3>
-          <p>Associate Data Scientist</p>
-          <p>I built a hybrid recommender for the Peekaboo Guru app and raised click-through 20%.</p>
-        </li>
-      </ol>
-    </section>
+          <p><a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Read the post</a></p>
+        </article>
 
-    <section class="section" id="writing">
-      <h2>Writing</h2>
-      <ul class="writes">
-        <li>
-          <p class="meta">Substack · 12 Feb 2026 · External</p>
-          <h3><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering: What Actually Works After Hundreds of Sessions</a></h3>
-        </li>
-        <li>
-          <p class="meta">Cookpad engineering blog · 12 Dec 2022 · External</p>
-          <h3><a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Learning to Boost: Query-time relevance signal boosting @ Cookpad</a></h3>
-        </li>
-        <li>
-          <p class="meta">Medium · 18 Jul 2022 · External</p>
-          <h3><a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" rel="noopener noreferrer">Neural-IR Models</a></h3>
-        </li>
-      </ul>
-    </section>
+        <article class="case" id="work-diet">
+          <p class="meta">Hugging Face · 2023</p>
+          <h3>Negation categories classifier</h3>
+          <p>I trained a SetFit classifier and published it as mhammadkhan/negation-categories-classifier. The card says the model fine-tunes a Sentence Transformer with contrastive learning, then trains a classification head on those features.</p>
+          <p>Inference returns one of five labels: dairy-free, gluten-free, nut-free, soy-free, or vegan. The card lists Spanish as the language and does not publish an accuracy score.</p>
 
-    <section class="section" id="education">
-      <h2>Education</h2>
-      <p class="meta">2021–2022 · Distinction</p>
-      <h3>MSc Data Science, University of Glasgow</h3>
-      <p>Dissertation: Effective [CLS] Token Representation for ColBERT. <a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost" rel="noopener noreferrer">Repository</a> · External.</p>
-      <p class="meta">2014–2018</p>
-      <h3>BSc Computer Science, FAST</h3>
-      <p>Final-year project on food recommendations from images. ICMLSC 2019 published it as “Towards a transfer learning approach to food recommendations through food images.”</p>
-    </section>
+          <figure class="fig">
+            <svg viewBox="0 0 640 248" font-size="14" role="img" aria-labelledby="diet-title diet-desc">
+              <title id="diet-title">SetFit steps and five labels from the model card</title>
+              <desc id="diet-desc">The card describes contrastive fine-tuning of a Sentence Transformer, then a classification head. Labels are dairy-free, gluten-free, nut-free, soy-free, and vegan. Language tag: Spanish.</desc>
+              <text x="16" y="28">Training steps on the model card</text>
+              <rect x="16" y="44" width="180" height="64" class="box"></rect>
+              <text x="106" y="70" text-anchor="middle">Sentence</text>
+              <text x="106" y="88" text-anchor="middle">Transformer</text>
+              <rect x="230" y="44" width="180" height="64" class="box"></rect>
+              <text x="320" y="70" text-anchor="middle">Contrastive</text>
+              <text x="320" y="88" text-anchor="middle">fine-tune</text>
+              <rect x="444" y="44" width="180" height="64" class="box"></rect>
+              <text x="534" y="70" text-anchor="middle">Classification</text>
+              <text x="534" y="88" text-anchor="middle">head</text>
+              <path d="M196 76 H230 M410 76 H444" class="arrow"></path>
+              <text x="16" y="140">Labels in the usage example</text>
+              <rect x="16" y="156" width="112" height="40" class="box"></rect>
+              <text x="72" y="181" text-anchor="middle">dairy-free</text>
+              <rect x="140" y="156" width="120" height="40" class="box"></rect>
+              <text x="200" y="181" text-anchor="middle">gluten-free</text>
+              <rect x="272" y="156" width="104" height="40" class="box"></rect>
+              <text x="324" y="181" text-anchor="middle">nut-free</text>
+              <rect x="388" y="156" width="104" height="40" class="box"></rect>
+              <text x="440" y="181" text-anchor="middle">soy-free</text>
+              <rect x="504" y="156" width="120" height="40" class="box"></rect>
+              <text x="564" y="181" text-anchor="middle">vegan</text>
+              <text x="16" y="228" class="svg-note">Language tag: es. No accuracy is published on the card.</text>
+            </svg>
+            <figcaption>Redrawn from the <a href="https://huggingface.co/mhammadkhan/negation-categories-classifier" rel="noopener noreferrer">model card</a> for mhammadkhan/negation-categories-classifier. Labels, language tag, and training steps are the card text.</figcaption>
+          </figure>
 
-    <section class="section" id="links">
-      <h2>Links</h2>
-      <ul class="links">
-        <li><a rel="me noopener noreferrer" href="https://www.linkedin.com/in/muhammad-hammad-khann">LinkedIn</a></li>
-        <li><a rel="me noopener noreferrer" href="https://x.com/hammad_khan23">X</a></li>
-        <li><a rel="me noopener noreferrer" href="https://muhammadhammadkhan.substack.com">Substack</a></li>
-        <li><a rel="me noopener noreferrer" href="https://medium.com/@mhammadkhan">Medium</a></li>
-        <li><a rel="me noopener noreferrer" href="https://huggingface.co/mhammadkhan">Hugging Face</a></li>
-        <li><a rel="me noopener noreferrer" href="https://github.com/hammadkhann">GitHub</a></li>
-      </ul>
-    </section>
+          <p><a href="https://huggingface.co/mhammadkhan/negation-categories-classifier" rel="noopener noreferrer">Model card</a></p>
+        </article>
+      </section>
 
+      <section class="section" id="experience">
+        <h2>Experience</h2>
+        <ol class="jobs">
+          <li id="job-expedia">
+            <p class="meta">Jun 2025 – present · London</p>
+            <h3>Expedia Group</h3>
+            <p>Machine Learning Scientist III, Agentic AI Experiences</p>
+            <p>I own post-training and evaluation of EG-LLM, Expedia’s first in-house lodging model: continued pre-training, SFT, DPO, and model merging.</p>
+            <p>I built LLM-as-Judge evaluation and trace analysis for agent products. I shipped a cross-property memory service for an AI travel assistant. I also worked on lodging search ranking. I won the 2025 Expedia Group Global Hackathon.</p>
+          </li>
+          <li id="job-flo">
+            <p class="meta">Sep 2023 – May 2025 · London</p>
+            <h3>Flo Health</h3>
+            <p>Senior Machine Learning Engineer</p>
+            <p>I built deep-learning lifetime-value models. Weighted MAPE fell 11% on Android country cohorts and 29% on web campaign spend.</p>
+          </li>
+          <li id="job-cookpad">
+            <p class="meta">Jan 2022 – Sep 2023 · Bristol</p>
+            <h3>Cookpad</h3>
+            <p>Machine Learning Engineer, Search and Recommendation</p>
+            <p>I built Learning to Boost and published the method. I shipped two-stage recipe recommendations.</p>
+            <p>I trained multilingual SPLADE for low-hit queries. I used GPT-3.5 to extract ingredients, tools, and dishes from recipes and queries.</p>
+          </li>
+          <li id="job-huawei">
+            <p class="meta">Sep 2021 – Dec 2021 · London</p>
+            <h3>Huawei Technologies R&amp;D UK</h3>
+            <p>ML Engineer, Recommendation Systems · part-time contract</p>
+            <p>I built a lift model for similar-app recommendations in AppGallery’s Guess You Like module in Europe.</p>
+          </li>
+          <li id="job-alibaba">
+            <p class="meta">Dec 2018 – Aug 2021 · Karachi</p>
+            <h3>Alibaba Group</h3>
+            <p>Senior Data Scientist, Search and Recommendation</p>
+            <p>I led a team of 3. Storefront ranking raised click-through 16%. Home-page learning-to-rank raised click-through 20% and GMV 5%.</p>
+            <p>Personalised recall cut the no-result rate 20%. Query rewrite cut it a further 24%.</p>
+          </li>
+          <li id="job-fetchsky">
+            <p class="meta">Jun 2018 – Dec 2018 · Karachi</p>
+            <h3>FetchSky</h3>
+            <p>Associate Data Scientist</p>
+            <p>I built a hybrid recommender for the Peekaboo Guru app and raised click-through 20%.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section" id="writing">
+        <h2>Writing</h2>
+        <ul class="writes">
+          <li>
+            <p class="meta">Substack · 12 Feb 2026</p>
+            <h3><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering: What Actually Works After Hundreds of Sessions</a></h3>
+          </li>
+          <li>
+            <p class="meta">Cookpad engineering blog · 12 Dec 2022</p>
+            <h3><a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38" rel="noopener noreferrer">Learning to Boost: Query-time relevance signal boosting @ Cookpad</a></h3>
+          </li>
+          <li>
+            <p class="meta">Medium · 18 Jul 2022</p>
+            <h3><a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" rel="noopener noreferrer">Neural-IR Models</a></h3>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section" id="education">
+        <h2>Education</h2>
+        <p class="meta">2021–2022 · Distinction</p>
+        <h3>MSc Data Science, University of Glasgow</h3>
+        <p>I wrote the dissertation Effective [CLS] Token Representation for ColBERT. <a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost" rel="noopener noreferrer">Repository</a>.</p>
+        <p class="meta">2014–2018</p>
+        <h3>BSc Computer Science, FAST</h3>
+        <p>My final-year project recommended food from images. ICMLSC 2019 published it as “Towards a transfer learning approach to food recommendations through food images.”</p>
+      </section>
+
+      <section class="section" id="links">
+        <h2>Links</h2>
+        <ul class="links">
+          <li><a rel="me noopener noreferrer" href="https://www.linkedin.com/in/muhammad-hammad-khann">LinkedIn</a></li>
+          <li><a rel="me noopener noreferrer" href="https://x.com/hammad_khan23">X</a></li>
+          <li><a rel="me noopener noreferrer" href="https://muhammadhammadkhan.substack.com">Substack</a></li>
+          <li><a rel="me noopener noreferrer" href="https://medium.com/@mhammadkhan">Medium</a></li>
+          <li><a rel="me noopener noreferrer" href="https://huggingface.co/mhammadkhan">Hugging Face</a></li>
+          <li><a rel="me noopener noreferrer" href="https://github.com/hammadkhann">GitHub</a></li>
+        </ul>
+      </section>
     </main>
     <footer class="foot"><p>Muhammad Hammad Khan · London</p></footer>
     <script src="/js/home.js" defer></script>

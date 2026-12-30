@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Three plates">
-  <rect width="32" height="32" fill="#143D36"/>
-  <rect x="6" y="7" width="20" height="4" rx="1" fill="#F2C94C"/>
-  <rect x="6" y="14" width="20" height="4" rx="1" fill="#F1F2E8"/>
-  <rect x="6" y="21" width="20" height="4" rx="1" fill="#C3D2C9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Muhammad Hammad Khan">
+  <rect width="32" height="32" fill="#24180f"/>
+  <circle cx="11" cy="18" r="3.2" fill="#f7efe2"/>
+  <circle cx="18" cy="12" r="3.2" fill="#f0c36a"/>
+  <circle cx="22" cy="20" r="3.2" fill="#f7efe2"/>
 </svg>

@@ -2,6 +2,25 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.documentElement.classList.add("js");
 
+  var points = [
+    { name: "FetchSky", tags: ["recommendation"], x: -1.7, y: 1.1, z: -0.3, href: "#job-fetchsky" },
+    { name: "Alibaba Group", tags: ["retrieval", "ranking", "recommendation"], x: -1.4, y: 0.2, z: 0.4, href: "#job-alibaba" },
+    { name: "Huawei", tags: ["recommendation"], x: 0.2, y: 1.35, z: -0.7, href: "#job-huawei" },
+    { name: "Cookpad", tags: ["retrieval", "ranking", "recommendation"], x: -0.4, y: -0.85, z: 0.8, href: "#job-cookpad" },
+    { name: "Flo Health", tags: [], x: 1.65, y: -0.7, z: 0.35, href: "#job-flo" },
+    { name: "Expedia Group", tags: ["ranking", "agents", "post-training"], x: 1.15, y: 0.25, z: -0.45, href: "#job-expedia" },
+    { name: "ColBERT", tags: ["retrieval", "ranking"], x: -0.85, y: 0.05, z: 1.25, href: "#work-colbert" },
+    { name: "Learning to Boost", tags: ["ranking", "recommendation"], x: -0.15, y: -1.45, z: 0.15, href: "#work-boost" },
+    { name: "Diet labels", tags: ["retrieval"], x: 1.45, y: 1.05, z: 0.2, href: "#work-diet" },
+    { name: "Neural-IR Models", tags: ["retrieval", "ranking"], x: -1.55, y: -0.7, z: -0.85, href: "https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" },
+    { name: "Agentic Engineering", tags: ["agents"], x: 0.7, y: -1.2, z: -1.05, href: "https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" },
+    { name: "retrieval", tags: ["retrieval"], topic: true, x: -1.1, y: -0.15, z: 0.55 },
+    { name: "ranking", tags: ["ranking"], topic: true, x: 0.15, y: 0.55, z: -0.2 },
+    { name: "agents", tags: ["agents"], topic: true, x: 1.0, y: 0.85, z: -0.9 },
+    { name: "post-training", tags: ["post-training"], topic: true, x: 0.55, y: -0.35, z: -1.3 },
+    { name: "recommendation", tags: ["recommendation"], topic: true, x: -0.2, y: 1.15, z: 0.1 }
+  ];
+
   function startShader() {
     var canvas = document.getElementById("mesh");
     var title = document.getElementById("kinetic");
@@ -23,6 +42,7 @@
       "uniform vec2 u_res;",
       "uniform float u_time;",
       "uniform vec2 u_ptr;",
+      "uniform float u_scroll;",
       "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
       "float noise(vec2 p){",
       "  vec2 i=floor(p); vec2 f=fract(p);",
@@ -33,7 +53,7 @@
       "}",
       "void main(){",
       "  vec2 uv=gl_FragCoord.xy/u_res;",
-      "  vec2 p=uv*3.0;",
+      "  vec2 p=uv*3.0+vec2(u_scroll*0.35,u_scroll*0.15);",
       "  float n=noise(p+u_time*0.05);",
       "  float m=noise(p*1.7-u_time*0.03+u_ptr);",
       "  vec3 c1=vec3(0.62,0.28,0.10);",
@@ -76,6 +96,7 @@
       gl.uniform2f(gl.getUniformLocation(prog, "u_res"), canvas.width, canvas.height);
       gl.uniform1f(gl.getUniformLocation(prog, "u_time"), reduced ? 0 : (now - start) / 1000);
       gl.uniform2f(gl.getUniformLocation(prog, "u_ptr"), pointer.x, pointer.y);
+      gl.uniform1f(gl.getUniformLocation(prog, "u_scroll"), Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1));
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
@@ -90,13 +111,14 @@
       if (y < r.top || y > r.bottom) return;
       pointer.x = (x - r.left) / r.width;
       pointer.y = 1 - (y - r.top) / r.height;
-      if (!reduced) {
-        title.style.transform = "translate(" + ((pointer.x - 0.5) * 18) + "px," + ((0.5 - pointer.y) * 10) + "px)";
-        title.style.fontStretch = (110 + pointer.x * 30) + "%";
+      if (!reduced && window.innerWidth >= 720) {
+        title.style.transform = "translate(" + ((pointer.x - 0.5) * 10) + "px," + ((0.5 - pointer.y) * 6) + "px)";
+        title.style.fontStretch = (112 + pointer.x * 22) + "%";
       }
     }
 
     window.addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); }, { passive: true });
+    window.addEventListener("scroll", function () { if (visible) draw(performance.now()); }, { passive: true });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
         visible = !!(entries[0] && entries[0].isIntersecting);
@@ -109,29 +131,110 @@
     if (!reduced) requestAnimationFrame(tick);
   }
 
+  function projectPoint(p, rotX, rotY, width, height, pull, spread) {
+    var cy = Math.cos(rotY), sy = Math.sin(rotY);
+    var cx = Math.cos(rotX), sx = Math.sin(rotX);
+    var x = p.x * cy - p.z * sy;
+    var z = p.x * sy + p.z * cy;
+    var y = p.y * cx - z * sx;
+    z = p.y * sx + z * cx;
+    var scale = Math.min(width, height) * (spread || 0.38) / (2.7 + z - (pull || 0));
+    return { x: width / 2 + x * scale, y: height / 2 + y * scale, z: z };
+  }
+
+  function startField() {
+    var canvas = document.getElementById("field");
+    var copy = document.querySelector(".hero-copy");
+    if (!canvas) return;
+    var ctx = canvas.getContext("2d");
+    var pointer = { x: 0.5, y: 0.55 };
+    var visible = true;
+    var rotY = 0.4;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.5);
+      canvas.width = Math.floor(canvas.clientWidth * dpr);
+      canvas.height = Math.floor(canvas.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      var scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+      var yaw = rotY + (pointer.x - 0.5) * 0.55 + scroll * 0.8;
+      var pitch = 0.28 + (pointer.y - 0.5) * 0.25;
+      var canvasBox = canvas.getBoundingClientRect();
+      var copyBottom = copy ? copy.getBoundingClientRect().bottom - canvasBox.top : h * 0.42;
+      var fieldTop = Math.min(Math.max(copyBottom + 4, h * 0.46), h * 0.72);
+      var fieldH = Math.max(h - fieldTop, 140);
+      var drawn = points.map(function (p) {
+        var s = projectPoint(p, pitch, yaw, w, fieldH, 0, w < 700 ? 0.7 : 0.92);
+        s.x = Math.max(10, Math.min(w - 10, s.x));
+        s.y = Math.max(fieldTop + 10, Math.min(h - 10, s.y + fieldTop));
+        return { p: p, s: s };
+      }).sort(function (a, b) { return a.s.z - b.s.z; });
+      drawn.forEach(function (d) {
+        ctx.beginPath();
+        ctx.fillStyle = d.p.topic ? "rgba(240,195,106,0.95)" : "rgba(247,239,226,0.9)";
+        ctx.arc(d.s.x, d.s.y, d.p.topic ? 3.6 : 5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.font = (w < 420 ? "12px" : "14px") + " Anybody, sans-serif";
+      ctx.fillStyle = "#f7efe2";
+      var placed = [];
+      drawn.filter(function (d) { return d.p.topic; }).forEach(function (d) {
+        var text = d.p.name;
+        var tw = ctx.measureText(text).width;
+        var spots = [
+          { x: d.s.x + 8, y: d.s.y - 6 },
+          { x: d.s.x - tw - 8, y: d.s.y - 6 },
+          { x: d.s.x + 8, y: d.s.y + 16 }
+        ];
+        for (var i = 0; i < spots.length; i++) {
+          var box = { x: spots[i].x, y: spots[i].y - 12, w: tw, h: 16 };
+          if (box.x < 6 || box.y < fieldTop || box.x + box.w > w - 6 || box.y + box.h > h - 6) continue;
+          if (placed.some(function (other) { return box.x < other.x + other.w && box.x + box.w > other.x && box.y < other.y + other.h && box.y + box.h > other.y; })) continue;
+          placed.push(box);
+          ctx.fillText(text, spots[i].x, spots[i].y);
+          break;
+        }
+      });
+      canvas.dataset.points = String(points.length);
+    }
+
+    function tick() {
+      if (!visible) return;
+      if (!reduced) rotY += 0.0018;
+      draw();
+      if (!reduced) requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("pointermove", function (e) {
+      var r = canvas.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom) return;
+      pointer.x = (e.clientX - r.left) / r.width;
+      pointer.y = (e.clientY - r.top) / r.height;
+      if (reduced) draw();
+    }, { passive: true });
+    window.addEventListener("scroll", function () { if (visible) draw(); }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = !!(entries[0] && entries[0].isIntersecting);
+        if (visible) tick();
+      }).observe(canvas);
+    }
+    window.addEventListener("resize", function () { resize(); draw(); });
+    resize();
+    draw();
+    if (!reduced) requestAnimationFrame(tick);
+  }
+
   function startMap() {
     var canvas = document.getElementById("space");
     var hits = document.getElementById("hits");
     if (!canvas || !hits) return;
     var ctx = canvas.getContext("2d");
-    var points = [
-      { name: "FetchSky", tags: ["recommendation"], x: -1.7, y: 1.1, z: -0.3, href: "#job-fetchsky" },
-      { name: "Alibaba Group", tags: ["retrieval", "ranking", "recommendation"], x: -1.4, y: 0.2, z: 0.4, href: "#job-alibaba" },
-      { name: "Huawei", tags: ["recommendation"], x: 0.2, y: 1.35, z: -0.7, href: "#job-huawei" },
-      { name: "Cookpad", tags: ["retrieval", "ranking", "recommendation"], x: -0.4, y: -0.85, z: 0.8, href: "#job-cookpad" },
-      { name: "Flo Health", tags: [], x: 1.65, y: -0.7, z: 0.35, href: "#job-flo" },
-      { name: "Expedia Group", tags: ["ranking", "agents", "post-training"], x: 1.15, y: 0.25, z: -0.45, href: "#job-expedia" },
-      { name: "ColBERT", tags: ["retrieval", "ranking"], x: -0.85, y: 0.05, z: 1.25, href: "#work-colbert" },
-      { name: "Learning to Boost", tags: ["ranking", "recommendation"], x: -0.15, y: -1.45, z: 0.15, href: "#work-boost" },
-      { name: "Diet labels", tags: ["retrieval"], x: 1.45, y: 1.05, z: 0.2, href: "#work-diet" },
-      { name: "Neural-IR Models", tags: ["retrieval", "ranking"], x: -1.55, y: -0.7, z: -0.85, href: "https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" },
-      { name: "Agentic Engineering", tags: ["agents"], x: 0.7, y: -1.2, z: -1.05, href: "https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" },
-      { name: "retrieval", tags: ["retrieval"], topic: true, x: -1.1, y: -0.15, z: 0.55 },
-      { name: "ranking", tags: ["ranking"], topic: true, x: 0.15, y: 0.55, z: -0.2 },
-      { name: "agents", tags: ["agents"], topic: true, x: 1.0, y: 0.85, z: -0.9 },
-      { name: "post-training", tags: ["post-training"], topic: true, x: 0.55, y: -0.35, z: -1.3 },
-      { name: "recommendation", tags: ["recommendation"], topic: true, x: -0.2, y: 1.15, z: 0.1 }
-    ];
     var rotX = 0.32, rotY = 0.55, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
     var active = "";
     var hover = null;
@@ -152,15 +255,8 @@
     }
 
     function project(p) {
-      var cy = Math.cos(rotY), sy = Math.sin(rotY);
-      var cx = Math.cos(rotX), sx = Math.sin(rotX);
-      var x = p.x * cy - p.z * sy;
-      var z = p.x * sy + p.z * cy;
-      var y = p.y * cx - z * sx;
-      z = p.y * sx + z * cx;
       var pull = active && matches(p, active) ? 0.62 : 0;
-      var scale = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.38 / (2.7 + z - pull);
-      return { x: canvas.clientWidth / 2 + x * scale, y: canvas.clientHeight / 2 + y * scale, z: z };
+      return projectPoint(p, rotX, rotY, canvas.clientWidth, canvas.clientHeight, pull);
     }
 
     function overlaps(a, b) {
@@ -320,11 +416,12 @@
       entries.forEach(function (entry) {
         if (entry.isIntersecting) entry.target.classList.add("in");
       });
-    }, { threshold: 0.35 });
+    }, { threshold: 0.2 });
     document.querySelectorAll(".fig, h2").forEach(function (el) { io.observe(el); });
   }
 
   startShader();
+  startField();
   startMap();
   startMotion();
 })();
