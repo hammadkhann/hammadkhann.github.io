@@ -11,21 +11,21 @@
       tokens: ["A", "single", "CLS", "vector", "is", "cheaper", "to", "store", "than", "one", "vector", "per", "token"],
     },
     {
-      id: "yomu",
-      title: "Spaced repetition",
-      tokens: ["Spaced", "repetition", "brings", "a", "card", "back", "sooner", "when", "you", "guessed", "the", "answer"],
+      id: "pair",
+      title: "Pairwise ranking",
+      tokens: ["A", "pairwise", "ranker", "learns", "which", "of", "two", "results", "should", "sit", "higher"],
     },
     {
-      id: "graph",
-      title: "Graph merge",
-      tokens: ["An", "LWW", "element", "graph", "merges", "concurrent", "updates", "by", "keeping", "the", "latest", "timestamp"],
+      id: "rewrite",
+      title: "Query rewrite",
+      tokens: ["A", "rewritten", "query", "can", "recover", "results", "when", "the", "original", "wording", "misses"],
     },
   ];
 
   var QUERIES = [
     { id: "match", label: "best token match", tokens: ["best", "token", "match"] },
     { id: "store", label: "cheaper to store", tokens: ["cheaper", "to", "store"] },
-    { id: "time", label: "latest timestamp", tokens: ["latest", "timestamp"] },
+    { id: "pair", label: "pairwise ranker", tokens: ["pairwise", "ranker"] },
   ];
 
   function norm(token) {

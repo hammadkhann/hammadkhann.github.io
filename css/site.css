@@ -208,9 +208,21 @@ h3 {
 }
 
 h1 {
-  font-size: clamp(2.75rem, 12vw, 5.5rem);
+  font-size: clamp(2.75rem, 11vw, 5.25rem);
   line-height: 0.95;
   max-width: 11ch;
+}
+
+.role {
+  margin: 16px 0 12px;
+  font-size: 1.25rem;
+  font-weight: 500;
+  max-width: 28ch;
+}
+
+.role-line {
+  margin: 4px 0 8px;
+  color: var(--muted);
 }
 
 h2 {
@@ -299,22 +311,27 @@ p {
 .storage-reset {
   min-height: 44px;
   min-width: 44px;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
+  padding: 8px 4px;
+  border: 0;
+  border-bottom: 1px solid transparent;
   background: transparent;
   color: var(--ink);
-  border-radius: var(--radius);
+  border-radius: 0;
   font: inherit;
   font-size: 1rem;
   cursor: pointer;
   touch-action: manipulation;
 }
 
+.token:hover,
+.query-pick:hover {
+  color: var(--accent);
+}
+
 .token[aria-pressed="true"],
 .query-pick[aria-pressed="true"] {
-  border-color: var(--accent);
   color: var(--accent);
-  box-shadow: inset 0 -2px 0 var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 .results {
@@ -423,12 +440,59 @@ input[type="range"] {
 .work-list,
 .post-list,
 .edu-list,
-.link-list {
+.link-list,
+.job-list,
+.write-list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   gap: 32px;
+}
+
+.job,
+.write-list li {
+  display: grid;
+  gap: 4px;
+}
+
+.job h3,
+.write-list h3 {
+  font-size: 1.35rem;
+}
+
+.job ul {
+  margin: 8px 0 0;
+  padding: 0 0 0 1.1em;
+  max-width: 65ch;
+}
+
+.job li + li {
+  margin-top: 8px;
+}
+
+.skills {
+  margin: 0;
+  display: grid;
+  gap: 24px;
+}
+
+.skills dt {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.skills dd {
+  margin: 0;
+  max-width: 65ch;
+}
+
+.post-list {
+  margin-top: 32px;
 }
 
 .work-item,
