@@ -1,0 +1,45 @@
+@font-face {
+  font-family: "Unbounded";
+  src: url("/options/fonts/unbounded.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Literata";
+  src: url("/options/fonts/literata.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+:root { --bg: #f3efe4; --ink: #1a1814; --muted: #5c564c; --accent: #c4332a; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: Literata, Georgia, serif; font-size: 1.125rem; line-height: 1.55; }
+.skip { position: absolute; left: 16px; top: -80px; background: var(--ink); color: var(--bg); padding: 8px 12px; }
+.skip:focus { top: 8px; }
+.top, .hero, .section, .foot { width: min(980px, calc(100% - 32px)); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 12px; flex-wrap: wrap; }
+.top a, .mark, h1, h2, h3, .role, button, label { font-family: Unbounded, sans-serif; }
+.top a { color: inherit; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+#dust { width: 100%; height: 280px; display: block; background: #1a1814; touch-action: pan-y; }
+.hero { padding: 20px 0 40px; }
+h1 { font-size: clamp(1.8rem, 5vw, 3.2rem); line-height: 1.05; margin: 8px 0 16px; max-width: 18ch; }
+.role, .meta { color: var(--muted); }
+.intro { max-width: 46ch; }
+.controls { display: grid; gap: 8px; margin-top: 16px; }
+input, .chips button { min-height: 44px; font: inherit; }
+input { width: 100%; padding: 8px 12px; border: 1px solid #cfc6b4; background: #fffdf8; color: var(--ink); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1px solid var(--ink); background: transparent; color: var(--ink); padding: 0 12px; }
+.chips button[aria-pressed="true"] { background: var(--accent); color: #fff8f4; border-color: var(--accent); }
+.section { padding-top: 64px; }
+.case, .jobs, .writes, .links { display: grid; gap: 24px; }
+.jobs, .writes, .links { list-style: none; margin: 0; padding: 0; }
+h2 { font-size: 1.8rem; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.foot { padding: 48px 0; color: var(--muted); }
+details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
+@media (min-width: 800px) { #dust { height: 360px; } }

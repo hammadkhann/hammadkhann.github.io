@@ -1,0 +1,52 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("/options/fonts/familjen.woff2") format("woff2");
+  font-weight: 500 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("/options/fonts/source-serif.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+:root { --bg: #f6f1e7; --ink: #1c1915; --muted: #5e574e; --accent: #0e6b4f; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: "Source Serif 4", Georgia, serif; font-size: 1.125rem; line-height: 1.6; }
+.skip { position: absolute; left: 16px; top: -80px; background: var(--ink); color: var(--bg); padding: 8px 12px; }
+.skip:focus { top: 8px; }
+.top, .hero, .section, .foot { width: min(860px, calc(100% - 32px)); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; align-items: center; min-height: 64px; gap: 12px; flex-wrap: wrap; }
+.top a, h1, h2, h3, .role, .mark { font-family: "Familjen Grotesk", sans-serif; }
+.top a { color: inherit; text-decoration: none; }
+nav { display: flex; flex-wrap: wrap; }
+nav a { min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px; }
+.hero { position: relative; padding: 28px 0 24px; }
+h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 0.98; margin: 8px 0 16px; max-width: 16ch; }
+.role, .meta, .hint { color: var(--muted); }
+.intro { max-width: 46ch; }
+.curves { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
+button.tok {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid var(--accent);
+  padding: 0;
+  margin: 0;
+  display: inline;
+  min-width: 0;
+  min-height: 0;
+  line-height: inherit;
+  cursor: pointer;
+}
+button.tok:hover, button.tok:focus, button.tok.is-on { color: var(--accent); }
+.section { padding-top: 56px; }
+.case, .jobs, .writes, .links { display: grid; gap: 22px; }
+.jobs, .writes, .links { list-style: none; margin: 0; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.foot { padding: 48px 0; color: var(--muted); }
+details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
+.case.is-hot, .writes li.is-hot { outline: 2px solid var(--accent); outline-offset: 6px; }

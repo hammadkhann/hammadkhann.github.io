@@ -1,0 +1,59 @@
+@font-face {
+  font-family: "Syne";
+  src: url("/options/fonts/syne.woff2") format("woff2");
+  font-weight: 500 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("/options/fonts/newsreader.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+:root {
+  --bg: #120d0a;
+  --ink: #f6efe6;
+  --muted: #d2c2b0;
+  --accent: #e07a3d;
+  --line: #3a2c24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: Newsreader, Georgia, serif; font-size: 1.125rem; line-height: 1.55; }
+.skip { position: absolute; left: 16px; top: -80px; background: var(--ink); color: var(--bg); padding: 8px 12px; }
+.skip:focus { top: 8px; }
+.top, .section, .foot, .hero { width: min(1120px, calc(100% - 32px)); margin-inline: auto; }
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: center; min-height: 64px; flex-wrap: wrap; }
+.top a, .mark { color: var(--ink); text-decoration: none; font-family: Syne, sans-serif; }
+nav { display: flex; flex-wrap: wrap; gap: 4px; }
+nav a, .chips button, input { min-height: 44px; min-width: 44px; }
+nav a { display: inline-flex; align-items: center; padding: 0 10px; }
+h1, h2, h3, .role, .mark, button, label { font-family: Syne, sans-serif; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.4rem); line-height: 0.95; margin: 12px 0 16px; max-width: 16ch; }
+h2 { font-size: 2rem; margin: 0 0 24px; }
+h3 { font-size: 1.35rem; margin: 0 0 8px; }
+.role, .meta, .hint { color: var(--muted); font-size: 0.95rem; }
+.intro { max-width: 42ch; }
+.hero { display: grid; gap: 24px; padding: 24px 0 48px; }
+.stage { min-width: 0; }
+#space { width: 100%; height: 420px; display: block; touch-action: none; background: #241910; }
+.controls { display: grid; gap: 8px; margin-top: 12px; }
+input { width: 100%; padding: 8px 12px; border: 1px solid var(--line); background: #1b140f; color: var(--ink); font: inherit; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { border: 1px solid var(--muted); background: transparent; color: var(--ink); padding: 0 12px; font: inherit; }
+.chips button[aria-pressed="true"] { background: var(--accent); color: #1a100c; border-color: var(--accent); }
+.hits { padding-left: 1.2em; }
+.section { padding: 64px 0 0; }
+.case, .jobs, .writes, .links { display: grid; gap: 28px; }
+.jobs, .writes, .links { list-style: none; padding: 0; margin: 0; }
+details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.foot { padding: 48px 0; color: var(--muted); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+  #space { height: 520px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto; }
+}
