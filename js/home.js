@@ -1,115 +1,330 @@
 (function () {
-  var canvas = document.getElementById("mesh");
-  var title = document.getElementById("kinetic");
-  if (!canvas || !title) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var gl = canvas.getContext("webgl", { antialias: false, alpha: false });
-  var pointer = { x: 0.5, y: 0.4 };
-  var visible = true;
-  var start = performance.now();
+  document.documentElement.classList.add("js");
 
-  function resize() {
-    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    canvas.width = Math.floor(canvas.clientWidth * dpr);
-    canvas.height = Math.floor(canvas.clientHeight * dpr);
-    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
-  }
+  function startShader() {
+    var canvas = document.getElementById("mesh");
+    var title = document.getElementById("kinetic");
+    if (!canvas || !title) return;
+    var gl = canvas.getContext("webgl", { antialias: false, alpha: false });
+    var pointer = { x: 0.5, y: 0.4 };
+    var visible = true;
+    var start = performance.now();
 
-  var frag = [
-    "precision mediump float;",
-    "uniform vec2 u_res;",
-    "uniform float u_time;",
-    "uniform vec2 u_ptr;",
-    "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
-    "float noise(vec2 p){",
-    "  vec2 i=floor(p); vec2 f=fract(p);",
-    "  float a=hash(i); float b=hash(i+vec2(1.0,0.0));",
-    "  float c=hash(i+vec2(0.0,1.0)); float d=hash(i+vec2(1.0,1.0));",
-    "  vec2 u=f*f*(3.0-2.0*f);",
-    "  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;",
-    "}",
-    "void main(){",
-    "  vec2 uv=gl_FragCoord.xy/u_res;",
-    "  vec2 p=uv*3.0;",
-    "  float n=noise(p+u_time*0.05);",
-    "  float m=noise(p*1.7-u_time*0.03+u_ptr);",
-    "  vec3 c1=vec3(0.62,0.28,0.10);",
-    "  vec3 c2=vec3(0.22,0.34,0.16);",
-    "  vec3 c3=vec3(0.86,0.58,0.22);",
-    "  vec3 col=mix(c1,c2,n);",
-    "  col=mix(col,c3,m*0.75);",
-    "  float g=hash(gl_FragCoord.xy+u_time)*0.12;",
-    "  col+=g;",
-    "  float vig=smoothstep(1.15,0.15,length(uv-0.5));",
-    "  col*=0.78+0.22*vig;",
-    "  gl_FragColor=vec4(col,1.0);",
-    "}"
-  ].join("\n");
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.25 : 1.5);
+      canvas.width = Math.floor(canvas.clientWidth * dpr);
+      canvas.height = Math.floor(canvas.clientHeight * dpr);
+      if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+    }
 
-  function compile(type, src) {
-    var s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    return s;
-  }
+    var frag = [
+      "precision mediump float;",
+      "uniform vec2 u_res;",
+      "uniform float u_time;",
+      "uniform vec2 u_ptr;",
+      "float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}",
+      "float noise(vec2 p){",
+      "  vec2 i=floor(p); vec2 f=fract(p);",
+      "  float a=hash(i); float b=hash(i+vec2(1.0,0.0));",
+      "  float c=hash(i+vec2(0.0,1.0)); float d=hash(i+vec2(1.0,1.0));",
+      "  vec2 u=f*f*(3.0-2.0*f);",
+      "  return mix(a,b,u.x)+(c-a)*u.y*(1.0-u.x)+(d-b)*u.x*u.y;",
+      "}",
+      "void main(){",
+      "  vec2 uv=gl_FragCoord.xy/u_res;",
+      "  vec2 p=uv*3.0;",
+      "  float n=noise(p+u_time*0.05);",
+      "  float m=noise(p*1.7-u_time*0.03+u_ptr);",
+      "  vec3 c1=vec3(0.62,0.28,0.10);",
+      "  vec3 c2=vec3(0.22,0.34,0.16);",
+      "  vec3 c3=vec3(0.86,0.58,0.22);",
+      "  vec3 col=mix(c1,c2,n);",
+      "  col=mix(col,c3,m*0.75);",
+      "  float g=hash(gl_FragCoord.xy+u_time)*0.12;",
+      "  col+=g;",
+      "  float vig=smoothstep(1.15,0.15,length(uv-0.5));",
+      "  col*=0.78+0.22*vig;",
+      "  gl_FragColor=vec4(col,1.0);",
+      "}"
+    ].join("\n");
 
-  var prog = null;
-  if (gl) {
-    prog = gl.createProgram();
-    gl.attachShader(prog, compile(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}"));
-    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
-    gl.linkProgram(prog);
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    var loc = gl.getAttribLocation(prog, "a");
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  }
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
 
-  function draw(now) {
-    if (!gl || !prog) return;
-    gl.useProgram(prog);
-    gl.uniform2f(gl.getUniformLocation(prog, "u_res"), canvas.width, canvas.height);
-    gl.uniform1f(gl.getUniformLocation(prog, "u_time"), reduced ? 0 : (now - start) / 1000);
-    gl.uniform2f(gl.getUniformLocation(prog, "u_ptr"), pointer.x, pointer.y);
-    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  }
+    var prog = null;
+    if (gl) {
+      prog = gl.createProgram();
+      gl.attachShader(prog, compile(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}"));
+      gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, frag));
+      gl.linkProgram(prog);
+      var buf = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      var loc = gl.getAttribLocation(prog, "a");
+      gl.enableVertexAttribArray(loc);
+      gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    }
 
-  function tick(now) {
-    if (!visible) return;
-    draw(now || performance.now());
+    function draw(now) {
+      if (!gl || !prog) return;
+      gl.useProgram(prog);
+      gl.uniform2f(gl.getUniformLocation(prog, "u_res"), canvas.width, canvas.height);
+      gl.uniform1f(gl.getUniformLocation(prog, "u_time"), reduced ? 0 : (now - start) / 1000);
+      gl.uniform2f(gl.getUniformLocation(prog, "u_ptr"), pointer.x, pointer.y);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+
+    function tick(now) {
+      if (!visible) return;
+      draw(now || performance.now());
+      if (!reduced) requestAnimationFrame(tick);
+    }
+
+    function move(x, y) {
+      var r = canvas.getBoundingClientRect();
+      if (y < r.top || y > r.bottom) return;
+      pointer.x = (x - r.left) / r.width;
+      pointer.y = 1 - (y - r.top) / r.height;
+      if (!reduced) {
+        title.style.transform = "translate(" + ((pointer.x - 0.5) * 18) + "px," + ((0.5 - pointer.y) * 10) + "px)";
+        title.style.fontStretch = (110 + pointer.x * 30) + "%";
+      }
+    }
+
+    window.addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); }, { passive: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = !!(entries[0] && entries[0].isIntersecting);
+        if (visible) tick(performance.now());
+      }).observe(canvas);
+    }
+    window.addEventListener("resize", function () { resize(); draw(performance.now()); });
+    resize();
+    draw(performance.now());
     if (!reduced) requestAnimationFrame(tick);
   }
 
-  function move(x, y) {
-    var r = canvas.getBoundingClientRect();
-    pointer.x = (x - r.left) / r.width;
-    pointer.y = 1 - (y - r.top) / r.height;
-    if (!reduced) {
-      var dx = (pointer.x - 0.5) * 18;
-      var dy = (0.5 - pointer.y) * 10;
-      var stretch = 110 + pointer.x * 30;
-      title.style.transform = "translate(" + dx + "px," + dy + "px)";
-      title.style.fontStretch = stretch + "%";
+  function startMap() {
+    var canvas = document.getElementById("space");
+    var hits = document.getElementById("hits");
+    if (!canvas || !hits) return;
+    var ctx = canvas.getContext("2d");
+    var points = [
+      { name: "FetchSky", tags: ["recommendation"], x: -1.7, y: 1.1, z: -0.3, href: "#job-fetchsky" },
+      { name: "Alibaba Group", tags: ["retrieval", "ranking", "recommendation"], x: -1.4, y: 0.2, z: 0.4, href: "#job-alibaba" },
+      { name: "Huawei", tags: ["recommendation"], x: 0.2, y: 1.35, z: -0.7, href: "#job-huawei" },
+      { name: "Cookpad", tags: ["retrieval", "ranking", "recommendation"], x: -0.4, y: -0.85, z: 0.8, href: "#job-cookpad" },
+      { name: "Flo Health", tags: [], x: 1.65, y: -0.7, z: 0.35, href: "#job-flo" },
+      { name: "Expedia Group", tags: ["ranking", "agents", "post-training"], x: 1.15, y: 0.25, z: -0.45, href: "#job-expedia" },
+      { name: "ColBERT", tags: ["retrieval", "ranking"], x: -0.85, y: 0.05, z: 1.25, href: "#work-colbert" },
+      { name: "Learning to Boost", tags: ["ranking", "recommendation"], x: -0.15, y: -1.45, z: 0.15, href: "#work-boost" },
+      { name: "Diet labels", tags: ["retrieval"], x: 1.45, y: 1.05, z: 0.2, href: "#work-diet" },
+      { name: "Neural-IR Models", tags: ["retrieval", "ranking"], x: -1.55, y: -0.7, z: -0.85, href: "https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" },
+      { name: "Agentic Engineering", tags: ["agents"], x: 0.7, y: -1.2, z: -1.05, href: "https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" },
+      { name: "retrieval", tags: ["retrieval"], topic: true, x: -1.1, y: -0.15, z: 0.55 },
+      { name: "ranking", tags: ["ranking"], topic: true, x: 0.15, y: 0.55, z: -0.2 },
+      { name: "agents", tags: ["agents"], topic: true, x: 1.0, y: 0.85, z: -0.9 },
+      { name: "post-training", tags: ["post-training"], topic: true, x: 0.55, y: -0.35, z: -1.3 },
+      { name: "recommendation", tags: ["recommendation"], topic: true, x: -0.2, y: 1.15, z: 0.1 }
+    ];
+    var rotX = 0.32, rotY = 0.55, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+    var active = "";
+    var hover = null;
+    var visible = true;
+    var labelCount = 0;
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(canvas.clientWidth * dpr);
+      canvas.height = Math.floor(canvas.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
+
+    function matches(p, q) {
+      if (!q) return false;
+      if (p.name.toLowerCase() === q) return true;
+      return p.tags.indexOf(q) !== -1;
+    }
+
+    function project(p) {
+      var cy = Math.cos(rotY), sy = Math.sin(rotY);
+      var cx = Math.cos(rotX), sx = Math.sin(rotX);
+      var x = p.x * cy - p.z * sy;
+      var z = p.x * sy + p.z * cy;
+      var y = p.y * cx - z * sx;
+      z = p.y * sx + z * cx;
+      var pull = active && matches(p, active) ? 0.62 : 0;
+      var scale = Math.min(canvas.clientWidth, canvas.clientHeight) * 0.38 / (2.7 + z - pull);
+      return { x: canvas.clientWidth / 2 + x * scale, y: canvas.clientHeight / 2 + y * scale, z: z };
+    }
+
+    function overlaps(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function placeLabel(text, px, py, placed) {
+      ctx.font = (canvas.clientWidth < 420 ? "12px" : "14px") + " Anybody, sans-serif";
+      var w = ctx.measureText(text).width;
+      var h = 16;
+      var spots = [
+        { x: px + 10, y: py - 8 },
+        { x: px - w - 10, y: py - 8 },
+        { x: px + 10, y: py + 16 },
+        { x: px - w - 10, y: py + 16 }
+      ];
+      for (var i = 0; i < spots.length; i++) {
+        var box = { x: spots[i].x, y: spots[i].y - 12, w: w, h: h };
+        if (box.x < 4 || box.y < 4 || box.x + box.w > canvas.clientWidth - 4 || box.y + box.h > canvas.clientHeight - 4) continue;
+        var hit = placed.some(function (other) { return overlaps(box, other); });
+        if (hit) continue;
+        placed.push(box);
+        ctx.fillStyle = "#f7efe2";
+        ctx.fillText(text, spots[i].x, spots[i].y);
+        return true;
+      }
+      return false;
+    }
+
+    function draw() {
+      var w = canvas.clientWidth, h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "#24180f";
+      ctx.fillRect(0, 0, w, h);
+      var drawn = points.map(function (p) { return { p: p, s: project(p) }; }).sort(function (a, b) { return a.s.z - b.s.z; });
+      if (active) {
+        var near = drawn.filter(function (d) { return matches(d.p, active); });
+        ctx.strokeStyle = "rgba(240,195,106,0.55)";
+        ctx.lineWidth = 1;
+        for (var i = 0; i < near.length; i++) {
+          for (var j = i + 1; j < near.length; j++) {
+            ctx.beginPath();
+            ctx.moveTo(near[i].s.x, near[i].s.y);
+            ctx.lineTo(near[j].s.x, near[j].s.y);
+            ctx.stroke();
+          }
+        }
+      }
+      drawn.forEach(function (d) {
+        var hot = (active && matches(d.p, active)) || d.p === hover;
+        ctx.beginPath();
+        ctx.fillStyle = d.p.topic ? "#c9843a" : hot ? "#f0c36a" : "#f7efe2";
+        ctx.arc(d.s.x, d.s.y, d.p.topic ? 3.5 : hot ? 7 : 4.5, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      var placed = [];
+      labelCount = 0;
+      var candidates = drawn.filter(function (d) {
+        return d.p === hover || (active && matches(d.p, active) && !d.p.topic);
+      }).sort(function (a, b) { return a.s.z - b.s.z; });
+      candidates.forEach(function (d) {
+        if (placeLabel(d.p.name, d.s.x, d.s.y, placed)) labelCount += 1;
+      });
+      canvas.dataset.labels = String(labelCount);
+    }
+
+    function showHits(q) {
+      Array.prototype.forEach.call(hits.children, function (li) {
+        var tags = (li.getAttribute("data-tags") || "").split(/\s+/);
+        li.hidden = !!(q && tags.indexOf(q) === -1);
+      });
+    }
+
+    function setQuery(q) {
+      active = active === q ? "" : q;
+      Array.prototype.forEach.call(document.querySelectorAll("[data-chip]"), function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-chip") === active ? "true" : "false");
+      });
+      showHits(active);
+      draw();
+    }
+
+    function nearest(x, y) {
+      var best = null, bestDist = 26;
+      points.forEach(function (p) {
+        var s = project(p);
+        var d = Math.hypot(s.x - x, s.y - y);
+        if (d < bestDist) { bestDist = d; best = p; }
+      });
+      return best;
+    }
+
+    canvas.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      downX = e.clientX;
+      downY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener("pointermove", function (e) {
+      var rect = canvas.getBoundingClientRect();
+      if (dragging) {
+        rotY += (e.clientX - lastX) * 0.008;
+        rotX += (e.clientY - lastY) * 0.008;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        draw();
+        return;
+      }
+      var next = nearest(e.clientX - rect.left, e.clientY - rect.top);
+      if (next !== hover) { hover = next; draw(); }
+    });
+    canvas.addEventListener("pointerleave", function () { hover = null; draw(); });
+    canvas.addEventListener("pointerup", function (e) {
+      var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
+      dragging = false;
+      if (moved > 6) return;
+      var rect = canvas.getBoundingClientRect();
+      var best = nearest(e.clientX - rect.left, e.clientY - rect.top);
+      if (!best) return;
+      hover = best;
+      if (best.tags.length === 1) setQuery(best.tags[0]);
+      else draw();
+    });
+    canvas.addEventListener("pointercancel", function () { dragging = false; });
+    document.querySelectorAll("[data-chip]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setQuery(btn.getAttribute("data-chip")); });
+    });
+
+    function tick() {
+      if (!visible) return;
+      if (!reduced && !dragging) rotY += 0.0024;
+      draw();
+      if (!reduced) requestAnimationFrame(tick);
+    }
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = !!(entries[0] && entries[0].isIntersecting);
+        if (visible && !reduced) requestAnimationFrame(tick);
+        else draw();
+      }, { threshold: 0.05 }).observe(canvas);
+    }
+    window.addEventListener("resize", function () { resize(); draw(); });
+    resize();
+    draw();
+    if (!reduced) requestAnimationFrame(tick);
   }
 
-  window.addEventListener("pointermove", function (e) { move(e.clientX, e.clientY); });
-  window.addEventListener("scroll", function () {
-    if (reduced) return;
-    var y = Math.min(window.scrollY / 400, 1);
-    title.style.letterSpacing = (-0.04 + y * 0.02) + "em";
-  }, { passive: true });
-
-  if ("IntersectionObserver" in window) {
-    new IntersectionObserver(function (entries) {
-      visible = !!(entries[0] && entries[0].isIntersecting);
-      if (visible) tick(performance.now());
-    }).observe(canvas);
+  function startMotion() {
+    if (!("IntersectionObserver" in window)) {
+      document.querySelectorAll(".fig, h2").forEach(function (el) { el.classList.add("in"); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) entry.target.classList.add("in");
+      });
+    }, { threshold: 0.35 });
+    document.querySelectorAll(".fig, h2").forEach(function (el) { io.observe(el); });
   }
-  window.addEventListener("resize", function () { resize(); draw(performance.now()); });
-  resize();
-  draw(performance.now());
-  if (!reduced) requestAnimationFrame(tick);
+
+  startShader();
+  startMap();
+  startMotion();
 })();

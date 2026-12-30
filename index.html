@@ -4,9 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Muhammad Hammad Khan · Senior Agentic AI Engineer</title>
-    <meta name="description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search ranking, recommendation, and agent systems." />
+    <meta name="description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search, recommendation, and agent systems, from FetchSky and Alibaba Group to Expedia Group." />
     <meta property="og:title" content="Muhammad Hammad Khan" />
-    <meta property="og:description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search ranking, recommendation, and agent systems." />
+    <meta property="og:description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search, recommendation, and agent systems, from FetchSky and Alibaba Group to Expedia Group." />
     <meta property="og:type" content="website" />
     <link rel="canonical" href="https://hammadkhann.github.io/" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
@@ -17,8 +17,10 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Muhammad Hammad Khan" />
-    <meta name="twitter:description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search ranking, recommendation, and agent systems." />
+    <meta name="twitter:description" content="Muhammad Hammad Khan, Senior Agentic AI Engineer in London. Search, recommendation, and agent systems, from FetchSky and Alibaba Group to Expedia Group." />
     <meta name="twitter:image" content="https://hammadkhann.github.io/og.jpg" />
+    <link rel="preload" href="/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-baskerville.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/home.css" />
   </head>
   <body>
@@ -27,6 +29,7 @@
     <header class="top">
       <a class="mark" href="/">Muhammad Hammad Khan</a>
       <nav>
+        <a href="#map">Map</a>
         <a href="#start">Start</a>
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
@@ -41,12 +44,39 @@
         <div class="hero-copy">
           <p class="role">Senior Agentic AI Engineer, London</p>
           <h1 id="kinetic">Muhammad Hammad Khan</h1>
-          <p class="intro">I work on search ranking, recommendation, and agent systems. I spent eight years on search and recommendation at Alibaba Group and Cookpad. I am now at Expedia Group.</p>
+          <p class="intro">Search, recommendation, and agent systems, across FetchSky, Alibaba Group, Huawei, Cookpad, Flo Health, and Expedia Group.</p>
           <p class="hint">Move the pointer or a finger. The field and the name follow.</p>
         </div>
       </section>
 
-      
+    <section class="map" id="map">
+      <div class="map-inner">
+        <h2>Map</h2>
+        <p class="hint">Drag to turn the map. Tap a topic. Matching work comes forward, and the list below links to it.</p>
+        <canvas id="space" aria-label="Map of roles, projects, posts, and topics. Drag to turn. Tap a point to name it."></canvas>
+        <div class="chips" role="group" aria-label="Topics">
+          <button type="button" data-chip="retrieval" aria-pressed="false">retrieval</button>
+          <button type="button" data-chip="ranking" aria-pressed="false">ranking</button>
+          <button type="button" data-chip="agents" aria-pressed="false">agents</button>
+          <button type="button" data-chip="post-training" aria-pressed="false">LLM post-training</button>
+          <button type="button" data-chip="recommendation" aria-pressed="false">recommendation</button>
+        </div>
+        <ol class="hits" id="hits">
+          <li data-tags="recommendation"><a href="#job-fetchsky">FetchSky</a></li>
+          <li data-tags="retrieval ranking recommendation"><a href="#job-alibaba">Alibaba Group</a></li>
+          <li data-tags="recommendation"><a href="#job-huawei">Huawei</a></li>
+          <li data-tags="retrieval ranking recommendation"><a href="#job-cookpad">Cookpad</a></li>
+          <li data-tags=""><a href="#job-flo">Flo Health</a></li>
+          <li data-tags="ranking agents post-training"><a href="#job-expedia">Expedia Group</a></li>
+          <li data-tags="retrieval ranking"><a href="#work-colbert">ColBERT dissertation</a></li>
+          <li data-tags="ranking recommendation"><a href="#work-boost">Learning to Boost</a></li>
+          <li data-tags="retrieval"><a href="#work-diet">Diet-label classifier</a></li>
+          <li data-tags="retrieval ranking"><a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" rel="noopener noreferrer">Neural-IR Models</a></li>
+          <li data-tags="agents"><a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" rel="noopener noreferrer">Agentic Engineering</a></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="section" id="start">
       <h2>Start here</h2>
       <ol class="starts">
@@ -165,7 +195,7 @@
           <p>I own post-training and evaluation of EG-LLM, Expedia’s first in-house lodging model: continued pre-training, SFT, DPO and model merging.</p>
           <p>I built LLM-as-Judge evaluation and trace analysis for agent products. I shipped a cross-property memory service for an AI travel assistant. I also worked on lodging search ranking. I won the 2025 Expedia Group Global Hackathon.</p>
         </li>
-        <li>
+        <li id="job-flo">
           <p class="meta">Sep 2023 – May 2025 · London</p>
           <h3>Flo Health</h3>
           <p>Senior Machine Learning Engineer</p>
@@ -178,7 +208,7 @@
           <p>I worked on Learning to Boost and published the method. I shipped two-stage recipe recommendations.</p>
           <p>I trained multilingual SPLADE for low-hit queries. I used GPT-3.5 to extract ingredients, tools and dishes from recipes and queries.</p>
         </li>
-        <li>
+        <li id="job-huawei">
           <p class="meta">Sep 2021 – Dec 2021 · London</p>
           <h3>Huawei Technologies R&amp;D UK</h3>
           <p>ML Engineer, Recommendation Systems · part-time contract</p>
@@ -191,7 +221,7 @@
           <p>I led a team of 3. Storefront ranking raised click-through 16%. Home-page learning-to-rank raised click-through 20% and GMV 5%.</p>
           <p>Personalised recall cut the no-result rate 20%. Query rewrite cut it a further 24%.</p>
         </li>
-        <li>
+        <li id="job-fetchsky">
           <p class="meta">Jun 2018 – Dec 2018 · Karachi</p>
           <h3>FetchSky</h3>
           <p>Associate Data Scientist</p>
@@ -242,6 +272,6 @@
 
     </main>
     <footer class="foot"><p>Muhammad Hammad Khan · London</p></footer>
-        <script src="/js/home.js"></script>
+    <script src="/js/home.js" defer></script>
   </body>
 </html>
