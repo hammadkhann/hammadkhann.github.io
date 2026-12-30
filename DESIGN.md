@@ -12,11 +12,11 @@ The first screen is a warm embedding field: the same work points as the map, sit
 
 ## Page
 
-1. First screen: name, Senior Agentic AI Engineer, London, one line on the work, and the career path, over the field.
-2. Map: drag or swipe to turn. A topic chip brings matching work forward and filters the linked list.
-3. Start here, Now, selected work, experience, writing, education, links.
+1. First screen: name, Senior Agentic AI Engineer, London, and one line on the work, over the field.
+2. Map: drag or swipe to turn. A topic chip brings matching work forward.
+3. Selected work, experience newest first, writing, education, links.
 
-Career history is ordinary HTML and stays readable with JavaScript off.
+Each job, project, and post is written once. Career history is ordinary HTML and stays readable with JavaScript off.
 
 ## Motion
 
