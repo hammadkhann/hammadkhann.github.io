@@ -1,13 +1,13 @@
 @font-face {
   font-family: "Anybody";
-  src: url("/options/fonts/anybody.woff2") format("woff2");
+  src: url("../fonts/anybody.woff2") format("woff2");
   font-weight: 400 800;
   font-stretch: 50% 150%;
   font-display: swap;
 }
 @font-face {
   font-family: "Libre Baskerville";
-  src: url("/options/fonts/libre-baskerville.woff2") format("woff2");
+  src: url("../fonts/libre-baskerville.woff2") format("woff2");
   font-weight: 400 700;
   font-display: swap;
 }
@@ -37,7 +37,18 @@ a { color: inherit; }
 h2 { font-size: 2.2rem; }
 :focus-visible { outline: 2px solid #f0c36a; outline-offset: 3px; }
 .foot { padding: 48px 0; color: #e2c39a; }
-details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
+.hint { color: var(--muted); max-width: 42ch; }
+.starts { padding: 0; list-style: none; display: grid; gap: 16px; }
+.starts span { display: block; color: #e2c39a; }
+.fig { margin: 16px 0 0; }
+.fig svg { width: 100%; height: auto; background: #1a100a; }
+.fig text { fill: #f7efe2; font-family: Anybody, sans-serif; font-size: 14px; }
+.fig .svg-note, .fig figcaption { fill: #e2c39a; color: #e2c39a; font-size: 0.95rem; }
+.fig .bar-base { fill: #8a6844; }
+.fig .bar-hot { fill: #f0c36a; }
+.fig .box { fill: none; stroke: #f0c36a; }
+.fig .arrow { stroke: #f7efe2; stroke-width: 2; }
+.fig figcaption { margin-top: 8px; }
 @media (prefers-reduced-motion: reduce) {
   h1 { transform: none !important; }
 }

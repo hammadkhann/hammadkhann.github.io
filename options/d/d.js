@@ -4,16 +4,15 @@
   var KEYS = {
     cookpad: ["work-boost"],
     boost: ["work-boost"],
-    ranking: ["work-boost", "work-recall"],
-    search: ["work-boost", "work-recall"],
-    alibaba: ["work-recall"],
-    recall: ["work-recall"],
-    rewrite: ["work-recall"],
-    expedia: ["work-memory"],
-    memory: ["work-memory"],
-    agents: ["work-memory"],
-    lodging: ["work-memory"],
-    colbert: ["work-recall"]
+    ranking: ["work-boost", "work-colbert"],
+    search: ["work-boost", "work-colbert"],
+    alibaba: ["job-alibaba"],
+    expedia: ["job-expedia"],
+    agents: ["job-expedia"],
+    lodging: ["job-expedia"],
+    colbert: ["work-colbert"],
+    huggingface: ["work-diet"],
+    diet: ["work-diet"]
   };
 
   function wrap(root) {
@@ -24,7 +23,7 @@
       if (!node.nodeValue || !node.parentElement) return;
       if (node.parentElement.closest("a, button, script, style, svg")) return;
       var text = node.nodeValue;
-      var re = /\b(Cookpad|Boost|ranking|search|Alibaba|recall|rewrite|Expedia|memory|agents|lodging|ColBERT)\b/gi;
+      var re = /\b(Cookpad|Boost|ranking|search|Alibaba|Expedia|agents|lodging|ColBERT|Hugging Face|diet)\b/gi;
       if (!re.test(text)) return;
       re.lastIndex = 0;
       var frag = document.createDocumentFragment();

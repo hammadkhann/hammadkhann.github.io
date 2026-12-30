@@ -13,13 +13,13 @@
     { name: "Huawei", tags: ["recommendation"], x: 0.3, y: 1.3, z: -0.8 },
     { name: "FetchSky", tags: ["recommendation"], x: -1.1, y: 1.2, z: -0.2 },
     { name: "Learning to Boost", tags: ["search", "ranking", "boost"], x: -0.1, y: -1.5, z: 0.1 },
-    { name: "Query rewrite", tags: ["search", "recall"], x: -1.8, y: -0.6, z: -0.6 },
-    { name: "Memory service", tags: ["agents", "memory"], x: 1.5, y: 1.0, z: 0.3 },
     { name: "ColBERT", tags: ["search", "retrieval"], x: -0.8, y: 0.0, z: 1.4 },
+    { name: "Diet labels", tags: ["search", "classification"], x: 1.5, y: 1.0, z: 0.3 },
     { name: "EG-LLM", tags: ["agents", "lodging"], x: 0.8, y: -0.4, z: -1.3 },
-    { name: "SPLADE", tags: ["search", "retrieval"], x: -1.3, y: -1.2, z: 0.8 }
+    { name: "SPLADE", tags: ["search", "retrieval"], x: -1.3, y: -1.2, z: 0.8 },
+    { name: "Memory service", tags: ["agents", "memory"], x: -1.8, y: -0.6, z: -0.6 }
   ];
-  var rotX = 0.35, rotY = 0.6, dragging = false, lastX = 0, lastY = 0;
+  var rotX = 0.35, rotY = 0.6, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
   var active = "";
   var visible = true;
 
@@ -109,6 +109,8 @@
     dragging = true;
     lastX = e.clientX;
     lastY = e.clientY;
+    downX = e.clientX;
+    downY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", function (e) {
@@ -119,7 +121,22 @@
     lastY = e.clientY;
     draw();
   });
-  canvas.addEventListener("pointerup", function () { dragging = false; });
+  canvas.addEventListener("pointerup", function (e) {
+    var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
+    dragging = false;
+    if (moved > 6) return;
+    var rect = canvas.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    var best = null;
+    var bestDist = 28;
+    points.forEach(function (p) {
+      var s = project(p);
+      var d = Math.hypot(s.x - x, s.y - y);
+      if (d < bestDist) { bestDist = d; best = p; }
+    });
+    if (best) setQuery(best.name);
+  });
   canvas.addEventListener("pointercancel", function () { dragging = false; });
   query.addEventListener("input", function () { setQuery(query.value.trim()); });
   document.querySelectorAll("[data-chip]").forEach(function (btn) {

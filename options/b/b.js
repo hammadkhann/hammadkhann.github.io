@@ -7,9 +7,8 @@
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var WORK = [
     { id: "boost", title: "Learning to Boost", keys: ["boost", "cookpad", "ranking", "search"] },
-    { id: "recall", title: "Search recall and query rewrite", keys: ["recall", "rewrite", "alibaba", "search"] },
-    { id: "memory", title: "Conversational memory", keys: ["memory", "agents", "expedia"] },
-    { id: "colbert", title: "ColBERT dissertation", keys: ["colbert", "retrieval", "search"] }
+    { id: "colbert", title: "ColBERT dissertation", keys: ["colbert", "cls", "retrieval", "search"] },
+    { id: "diet", title: "Negation categories classifier", keys: ["diet", "labels", "huggingface", "setfit"] }
   ];
   var particles = [];
   var mode = "name";
@@ -49,7 +48,7 @@
     var pts = [];
     rows.forEach(function (row, i) {
       var band = sampleText(String(i + 1) + "  " + row.title.toUpperCase());
-      var shift = (i - 1.5) * 36;
+      var shift = (i - 1) * 36;
       band.forEach(function (p) { pts.push({ x: p.x, y: p.y + shift * 0.15 }); });
     });
     return pts.length ? pts : sampleText("HAMMAD");

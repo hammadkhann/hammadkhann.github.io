@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Syne";
-  src: url("/options/fonts/syne.woff2") format("woff2");
+  src: url("../fonts/syne.woff2") format("woff2");
   font-weight: 500 800;
   font-display: swap;
 }
 @font-face {
   font-family: "Newsreader";
-  src: url("/options/fonts/newsreader.woff2") format("woff2");
+  src: url("../fonts/newsreader.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }
@@ -50,6 +50,20 @@ details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .foot { padding: 48px 0; color: var(--muted); }
+.hint { max-width: 42ch; }
+.starts { padding: 0; list-style: none; display: grid; gap: 16px; }
+.starts a { font-family: Syne, sans-serif; }
+.starts span { display: block; color: var(--muted); }
+.jobs h3, .writes h3 { margin-bottom: 4px; }
+.fig { margin: 16px 0 0; }
+.fig svg { width: 100%; height: auto; background: #241910; color: var(--ink); }
+.fig text { fill: var(--ink); font-family: Syne, sans-serif; font-size: 14px; }
+.fig .svg-note, .fig figcaption { fill: var(--muted); color: var(--muted); font-size: 0.95rem; }
+.fig .bar-base { fill: #8d7b6c; }
+.fig .bar-hot { fill: var(--accent); }
+.fig .box { fill: none; stroke: var(--accent); }
+.fig .arrow { stroke: var(--ink); stroke-width: 2; }
+.fig figcaption { margin-top: 8px; }
 @media (min-width: 900px) {
   .hero { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
   #space { height: 520px; }

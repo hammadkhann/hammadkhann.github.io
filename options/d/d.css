@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Familjen Grotesk";
-  src: url("/options/fonts/familjen.woff2") format("woff2");
+  src: url("../fonts/familjen.woff2") format("woff2");
   font-weight: 500 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Source Serif 4";
-  src: url("/options/fonts/source-serif.woff2") format("woff2");
+  src: url("../fonts/source-serif.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }
@@ -48,5 +48,15 @@ button.tok:hover, button.tok:focus, button.tok.is-on { color: var(--accent); }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .foot { padding: 48px 0; color: var(--muted); }
-details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
+.starts { padding: 0; list-style: none; display: grid; gap: 16px; }
+.starts span { display: block; color: var(--muted); }
+.fig { margin: 16px 0 0; }
+.fig svg { width: 100%; height: auto; background: #fffdf8; }
+.fig text { fill: var(--ink); font-family: "Familjen Grotesk", sans-serif; font-size: 14px; }
+.fig .svg-note, .fig figcaption { fill: var(--muted); color: var(--muted); font-size: 0.95rem; }
+.fig .bar-base { fill: #b7ad9c; }
+.fig .bar-hot { fill: var(--accent); }
+.fig .box { fill: none; stroke: var(--accent); }
+.fig .arrow { stroke: var(--ink); stroke-width: 2; }
+.fig figcaption { margin-top: 8px; }
 .case.is-hot, .writes li.is-hot { outline: 2px solid var(--accent); outline-offset: 6px; }

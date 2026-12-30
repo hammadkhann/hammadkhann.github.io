@@ -1,12 +1,12 @@
 @font-face {
   font-family: "Unbounded";
-  src: url("/options/fonts/unbounded.woff2") format("woff2");
+  src: url("../fonts/unbounded.woff2") format("woff2");
   font-weight: 500 700;
   font-display: swap;
 }
 @font-face {
   font-family: "Literata";
-  src: url("/options/fonts/literata.woff2") format("woff2");
+  src: url("../fonts/literata.woff2") format("woff2");
   font-weight: 400 600;
   font-display: swap;
 }
@@ -41,5 +41,16 @@ h2 { font-size: 1.8rem; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .foot { padding: 48px 0; color: var(--muted); }
-details summary { cursor: pointer; display: grid; gap: 4px; min-height: 44px; }
+.hint { color: var(--muted); }
+.starts { padding: 0; list-style: none; display: grid; gap: 16px; }
+.starts span { display: block; color: var(--muted); }
+.fig { margin: 16px 0 0; }
+.fig svg { width: 100%; height: auto; background: #fffdf8; }
+.fig text { fill: var(--ink); font-family: Unbounded, sans-serif; font-size: 13px; }
+.fig .svg-note, .fig figcaption { fill: var(--muted); color: var(--muted); font-size: 0.95rem; }
+.fig .bar-base { fill: #b7ad9c; }
+.fig .bar-hot { fill: var(--accent); }
+.fig .box { fill: none; stroke: var(--ink); }
+.fig .arrow { stroke: var(--accent); stroke-width: 2; }
+.fig figcaption { margin-top: 8px; }
 @media (min-width: 800px) { #dust { height: 360px; } }
