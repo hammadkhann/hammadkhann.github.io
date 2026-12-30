@@ -14,4 +14,4 @@ Open http://localhost:8000.
 
 ## Design
 
-See [DESIGN.md](DESIGN.md). The writing list is also at `/posts/`.
+See [DESIGN.md](DESIGN.md). The writing list is on the homepage and at `/posts/`.

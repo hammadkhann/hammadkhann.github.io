@@ -3,7 +3,6 @@
   document.documentElement.classList.add("js");
 
   var points = [
-    { name: "FetchSky", tags: ["recommendation"], x: -1.7, y: 1.1, z: -0.3, href: "#job-fetchsky" },
     { name: "Alibaba Group", tags: ["retrieval", "ranking", "recommendation"], x: -1.4, y: 0.2, z: 0.4, href: "#job-alibaba" },
     { name: "Huawei", tags: ["recommendation"], x: 0.2, y: 1.35, z: -0.7, href: "#job-huawei" },
     { name: "Cookpad", tags: ["retrieval", "ranking", "recommendation"], x: -0.4, y: -0.85, z: 0.8, href: "#job-cookpad" },
@@ -12,8 +11,6 @@
     { name: "ColBERT", tags: ["retrieval", "ranking"], x: -0.85, y: 0.05, z: 1.25, href: "#work-colbert" },
     { name: "Learning to Boost", tags: ["ranking", "recommendation"], x: -0.15, y: -1.45, z: 0.15, href: "#work-boost" },
     { name: "Diet labels", tags: ["retrieval"], x: 1.45, y: 1.05, z: 0.2, href: "#work-diet" },
-    { name: "Neural-IR Models", tags: ["retrieval", "ranking"], x: -1.55, y: -0.7, z: -0.85, href: "https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" },
-    { name: "Agentic Engineering", tags: ["agents"], x: 0.7, y: -1.2, z: -1.05, href: "https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually" },
     { name: "retrieval", tags: ["retrieval"], topic: true, x: -1.1, y: -0.15, z: 0.55 },
     { name: "ranking", tags: ["ranking"], topic: true, x: 0.15, y: 0.55, z: -0.2 },
     { name: "agents", tags: ["agents"], topic: true, x: 1.0, y: 0.85, z: -0.9 },
@@ -233,7 +230,7 @@
   function startMap() {
     var canvas = document.getElementById("space");
     var hits = document.getElementById("hits");
-    if (!canvas || !hits) return;
+    if (!canvas) return;
     var ctx = canvas.getContext("2d");
     var rotX = 0.32, rotY = 0.55, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
     var active = "";
@@ -324,6 +321,7 @@
     }
 
     function showHits(q) {
+      if (!hits) return;
       Array.prototype.forEach.call(hits.children, function (li) {
         var tags = (li.getAttribute("data-tags") || "").split(/\s+/);
         li.hidden = !!(q && tags.indexOf(q) === -1);
