@@ -52,7 +52,7 @@ Only accent `#F2C94C`, for the chosen path and active states. Dark text `#143D36
 - 96–128px between desktop sections. 64px on small screens.
 - Radius 3px.
 - Hit targets at least 44×44px.
-- Hero diagram keeps a reserved height so taking the answer apart does not shift the page.
+- Hero diagram keeps a short reserved height so the finished answer does not jump before script runs. Taking it apart grows the page downward. Controls stay under the diagram.
 
 ## Layout
 

@@ -313,7 +313,7 @@ p {
 }
 
 .answer-stage {
-  min-height: 28rem;
+  min-height: 14rem;
 }
 
 .answer-caption {
@@ -912,7 +912,7 @@ html[data-theme="dark"] .write-diagram path {
   }
 
   .answer-stage {
-    min-height: 32rem;
+    min-height: 16rem;
   }
 }
 
@@ -979,7 +979,7 @@ html[data-theme="dark"] .write-diagram path {
   }
 
   .answer-stage {
-    min-height: 22rem;
+    min-height: 14rem;
   }
 }
 
