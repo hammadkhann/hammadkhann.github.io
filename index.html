@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Muhammad Hammad Khan</title>
+    <meta
+      name="description"
+      content="Applied Scientist in London. Search, recommendation, LLM evaluation and agentic systems."
+    />
+    <link rel="canonical" href="https://hammadkhann.github.io/" />
+    <meta name="theme-color" content="#F2EEE6" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Muhammad Hammad Khan" />
+    <meta
+      property="og:description"
+      content="Applied Scientist in London. Search, recommendation, LLM evaluation and agentic systems."
+    />
+    <meta property="og:url" content="https://hammadkhann.github.io/" />
+    <meta property="og:image" content="https://hammadkhann.github.io/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Muhammad Hammad Khan" />
+    <meta
+      name="twitter:description"
+      content="Applied Scientist in London. Search, recommendation, LLM evaluation and agentic systems."
+    />
+    <meta name="twitter:image" content="https://hammadkhann.github.io/assets/og.png" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/site.css" />
+    <script src="/js/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/">Hammad</a>
+        <button class="theme-toggle" type="button" data-theme-toggle>Dark</button>
+        <nav class="nav" aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#writing">Writing</a>
+          <a href="#education">Education</a>
+          <a href="#links">Links</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="name">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="kicker">Applied Scientist · London</p>
+            <h1 id="name">Muhammad Hammad Khan</h1>
+            <p class="lede place">Search, recommendation, LLM evaluation and agentic systems.</p>
+          </div>
+
+          <div class="ranker" data-ranker>
+            <div class="ranker-stage">
+              <p class="kicker">Toy late-interaction ranker</p>
+              <ul class="query-line" data-query-tokens aria-label="Query tokens"></ul>
+              <ol class="results" data-results aria-label="Ranked documents"></ol>
+            </div>
+            <div class="ranker-controls">
+              <div>
+                <span class="control-label" id="query-label">Query</span>
+                <div class="query-picks" data-query-picks role="group" aria-labelledby="query-label"></div>
+              </div>
+              <div class="storage-row">
+                <label class="control-label" for="keep">Document tokens kept</label>
+                <input id="keep" data-keep type="range" min="1" max="14" value="14" />
+                <p class="meta" data-keep-value>all tokens</p>
+              </div>
+              <p class="hint">Each query token scores against its best kept document token. Slide to 1 for a single [CLS] vector. Token overlap only.</p>
+              <p class="status" data-status></p>
+              <p class="visually-hidden" data-live aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bio wrap" aria-label="About">
+        <p>
+          Applied Scientist on the Agentic AI Experiences team at Expedia Group, since June 2025. About eight years in
+          machine learning across search, recommendation, LLM evaluation and agentic systems.
+        </p>
+        <p>
+          Post-trained EG-LLM, a lodging-domain LLM, at Expedia. Previously machine learning at Alibaba Group (Daraz), on
+          search and recommendation.
+        </p>
+        <p>
+          Interests: post-training and agentic RL, evals and trace analysis, search and recommendation, building in public.
+        </p>
+      </section>
+
+      <section class="section wrap" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Selected work</h2>
+        <ol class="work-list">
+          <li class="work-item">
+            <div class="work-head">
+              <span class="rank">01</span>
+              <h3>
+                <a href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost"
+                  >Effective [CLS] token representation for ColBERT</a
+                >
+              </h3>
+            </div>
+            <p>Dissertation code on a [CLS] representation for ColBERT, toward reducing storage cost.</p>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <span class="rank">02</span>
+              <h3><a href="https://github.com/hammadkhann/yomu">yomu</a></h3>
+            </div>
+            <p>Turns source material into study modules with quizzes, spaced repetition, and a tutor.</p>
+          </li>
+          <li class="work-item">
+            <div class="work-head">
+              <span class="rank">03</span>
+              <h3><a href="https://github.com/hammadkhann/State-based-LWW-Element-Graph">State-based LWW-Element-Graph</a></h3>
+            </div>
+            <p>Python implementation of a state-based LWW-Element-Graph, a CRDT that generalises LWW-Element-Set.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section wrap" id="writing" aria-labelledby="writing-title">
+        <h2 id="writing-title">Writing</h2>
+        <ul class="post-list" data-posts>
+          <li class="post-item">
+            <div class="post-head">
+              <h3>Sorting algorithms, interactively</h3>
+              <span class="meta">Coming soon</span>
+            </div>
+          </li>
+        </ul>
+        <p><a href="/posts/">All writing</a></p>
+      </section>
+
+      <section class="section wrap" id="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <ul class="edu-list">
+          <li class="edu-item">
+            <p class="meta">2021–2022 · Distinction</p>
+            <h3>MSc Data Science, University of Glasgow</h3>
+            <p>
+              Dissertation on effective [CLS] token representation for ColBERT.
+              <a
+                href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost"
+                >Repository</a
+              >.
+            </p>
+          </li>
+          <li class="edu-item">
+            <p class="meta">2014–2018</p>
+            <h3>BSc Computer Science, FAST Karachi</h3>
+            <p>Final-year project on food recommendation via transfer learning, published at ICMLSC 2019.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="section wrap" id="links" aria-labelledby="links-title">
+        <h2 id="links-title">Links</h2>
+        <ul class="link-list">
+          <li><a rel="me" href="https://www.linkedin.com/in/muhammad-hammad-khann">LinkedIn</a></li>
+          <li><a rel="me" href="https://x.com/hammad_khan23">X</a></li>
+          <li><a rel="me" href="https://huggingface.co/mhammadkhan">Hugging Face</a></li>
+          <li><a rel="me" href="https://github.com/hammadkhann">GitHub</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Muhammad Hammad Khan</p>
+      </div>
+    </footer>
+
+    <script src="/js/ranker.js"></script>
+    <script src="/js/posts.js"></script>
+  </body>
+</html>
