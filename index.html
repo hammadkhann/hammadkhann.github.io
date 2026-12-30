@@ -9,7 +9,7 @@
       content="Senior Agentic AI Engineer in London. Production agentic AI and LLM systems, grounded in about eight years of search and recommendation."
     />
     <link rel="canonical" href="https://hammadkhann.github.io/" />
-    <meta name="theme-color" content="#F2EEE6" />
+    <meta name="theme-color" content="#F0F1EA" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Muhammad Hammad Khan · Senior Agentic AI Engineer" />
     <meta
@@ -29,8 +29,8 @@
     <meta name="twitter:image" content="https://hammadkhann.github.io/assets/og.png" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/literata-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
     <script src="/js/theme.js"></script>
   </head>
@@ -38,167 +38,378 @@
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="wordmark" href="/">Hammad</a>
+        <a class="wordmark" href="/">Hammad Khan</a>
         <button class="theme-toggle" type="button" data-theme-toggle>Dark</button>
         <nav class="nav" aria-label="Primary">
+          <a href="#work">Work</a>
           <a href="#experience">Experience</a>
           <a href="#writing">Writing</a>
-          <a href="#education">Education</a>
           <a href="#links">Links</a>
         </nav>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero wrap" aria-labelledby="name">
-        <div class="hero-grid">
+      <section class="hero" aria-labelledby="name">
+        <div class="wrap hero-grid">
           <div class="hero-copy">
             <p class="kicker">London</p>
             <h1 id="name">Muhammad Hammad Khan</h1>
             <p class="role">Senior Agentic AI Engineer</p>
             <p class="lede">
-              Production agentic AI and LLM systems, grounded in about eight years of search ranking, retrieval and
-              recommendation.
+              I build agents that retrieve the right material, choose among it, and then act. That sits on eight years of
+              search and recommendation.
             </p>
           </div>
 
-          <div class="ranker" data-ranker>
-            <div class="ranker-stage">
-              <p class="kicker">Retrieval demo</p>
-              <ul class="query-line" data-query-tokens aria-label="Query tokens"></ul>
-              <ol class="results" data-results aria-label="Ranked documents"></ol>
+          <div class="answer is-assembled" data-answer>
+            <p class="answer-caption">
+              Hand-built illustration with invented sample listings. Not a live model, and not an Expedia system.
+            </p>
+            <div class="answer-stage" id="answer-stage">
+              <p class="request-line">Request: <span data-request>Dinner tonight, nothing fussy.</span></p>
+              <div class="plates">
+                <article class="plate" data-plate="answer">
+                  <p class="plate-label">Finished answer</p>
+                  <svg class="stack-figure" viewBox="0 0 240 64" aria-hidden="true">
+                    <rect x="8" y="6" width="224" height="14" rx="3" fill="#F2C94C"></rect>
+                    <rect x="8" y="25" width="224" height="14" rx="3" fill="#143D36"></rect>
+                    <rect x="8" y="44" width="224" height="14" rx="3" fill="#C3D2C9"></rect>
+                  </svg>
+                  <p class="finished-plan" data-finished></p>
+                </article>
+
+                <article class="plate" data-plate="retrieve">
+                  <p class="plate-label"><span>Retrieve</span><span>01</span></p>
+                  <ul class="note-list" data-retrieve></ul>
+                  <p class="stage-note">
+                    Candidate notes. Marked words matched the request.
+                    <a href="#work-recall">Search recall at Alibaba Group</a>.
+                  </p>
+                </article>
+
+                <article class="plate" data-plate="recommend">
+                  <p class="plate-label"><span>Recommend</span><span>02</span></p>
+                  <ul class="note-list" data-recommend></ul>
+                  <p class="stage-note">
+                    The same notes, reordered after a constraint.
+                    <a href="#work-boost">Learning to Boost</a>.
+                  </p>
+                </article>
+
+                <article class="plate" data-plate="act">
+                  <p class="plate-label"><span>Act</span><span>03</span></p>
+                  <p class="finished-plan" data-act-plan></p>
+                  <p class="plan-check" data-act-check></p>
+                  <p class="stage-note">
+                    The plan, plus a check that drops an option if it breaks a constraint.
+                    <a href="#work-memory">Conversational memory</a>.
+                  </p>
+                </article>
+              </div>
             </div>
-            <div class="ranker-controls">
+
+            <div class="answer-controls">
+              <button class="take-apart" type="button" data-take aria-expanded="false" aria-controls="answer-stage">
+                Take it apart
+              </button>
               <div>
-                <span class="control-label" id="query-label">Query</span>
-                <div class="query-picks" data-query-picks role="group" aria-labelledby="query-label"></div>
+                <span class="control-label" id="constraint-label">Constraints</span>
+                <div class="chip-row" role="group" aria-labelledby="constraint-label">
+                  <button class="chip" type="button" data-constraint="vegetarian" aria-pressed="false">Vegetarian</button>
+                  <button class="chip" type="button" data-constraint="noOven" aria-pressed="false">No oven</button>
+                  <button class="chip" type="button" data-constraint="underHour" aria-pressed="false">Under an hour</button>
+                </div>
               </div>
-              <div class="storage-row">
-                <label class="control-label" for="keep">Document tokens kept</label>
-                <input id="keep" data-keep type="range" min="1" max="14" value="14" />
-                <p class="meta" data-keep-value>all tokens</p>
-              </div>
-              <p class="hint">Late interaction by token overlap. Slide to 1 for a single [CLS] vector. Not a trained model.</p>
-              <p class="status" data-status></p>
-              <p class="visually-hidden" data-live aria-live="polite"></p>
+              <p class="hint">The chips move the same invented listings between layers. Nothing here calls a model.</p>
+              <p class="status" data-answer-status></p>
+              <p class="visually-hidden" data-answer-live aria-live="polite"></p>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="bio wrap" aria-label="About">
-        <p>
-          I build and ship production agentic AI and LLM systems: post-training, evaluation, and memory for agents. The
-          work sits on search ranking, retrieval and recommendation at Alibaba Group, Cookpad and Expedia Group.
-        </p>
+      <section class="section wrap" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <ol class="case-list">
+          <li class="case" id="work-boost">
+            <div class="case-head">
+              <svg class="mark" viewBox="0 0 28 28" role="img" aria-label="Recommend">
+                <rect x="4" y="4" width="20" height="5" rx="1"></rect>
+                <rect class="on" x="4" y="11.5" width="20" height="5" rx="1"></rect>
+                <rect x="4" y="19" width="20" height="5" rx="1"></rect>
+              </svg>
+              <div>
+                <p class="meta">Cookpad · 2022</p>
+                <h3>Learning to Boost</h3>
+                <p class="mark-name">Recommend</p>
+              </div>
+            </div>
+            <div class="case-body">
+              <h4>Problem</h4>
+              <p>
+                Recipe search at Cookpad leaned on Elasticsearch boosts that were hard to set by hand across more than 100
+                top queries.
+              </p>
+              <h4>Decision</h4>
+              <p>
+                I built a pairwise learning-to-rank pipeline: implicit-judgment lists, a pairwise transform, and logistic
+                regression on sub-query feature scores, so the boost weights came from data.
+              </p>
+              <h4>What I checked</h4>
+              <p>
+                Search relevance rose 10% across millions of queries. The same period also shipped two-stage recipe
+                recommendations, with candidate generation then ranking, and a 15% CTR lift.
+              </p>
+            </div>
+          </li>
+
+          <li class="case" id="work-recall">
+            <div class="case-head">
+              <svg class="mark" viewBox="0 0 28 28" role="img" aria-label="Retrieve">
+                <rect class="on" x="4" y="4" width="20" height="5" rx="1"></rect>
+                <rect x="4" y="11.5" width="20" height="5" rx="1"></rect>
+                <rect x="4" y="19" width="20" height="5" rx="1"></rect>
+              </svg>
+              <div>
+                <p class="meta">Alibaba Group · 2018–2021</p>
+                <h3>Search recall and query rewrite</h3>
+                <p class="mark-name">Retrieve</p>
+              </div>
+            </div>
+            <div class="case-body">
+              <h4>Problem</h4>
+              <p>
+                Shoppers on Alibaba Group’s South Asia marketplace often got no results, especially on tail and head
+                queries whose wording missed the catalogue.
+              </p>
+              <h4>Decision</h4>
+              <p>
+                I led a team of three on personalisation, ranking and recommendation. For search, we added a personalised
+                recall algorithm, then query rewrite for the queries that still missed.
+              </p>
+              <h4>What I checked</h4>
+              <p>
+                Personalised recall cut the no-result rate by 20%. Query rewrite cut it by a further 24%. Search conversion
+                rose 2%.
+              </p>
+            </div>
+          </li>
+
+          <li class="case" id="work-memory">
+            <div class="case-head">
+              <svg class="mark" viewBox="0 0 28 28" role="img" aria-label="Retrieve and Act">
+                <rect class="on" x="4" y="4" width="20" height="5" rx="1"></rect>
+                <rect x="4" y="11.5" width="20" height="5" rx="1"></rect>
+                <rect class="on" x="4" y="19" width="20" height="5" rx="1"></rect>
+              </svg>
+              <div>
+                <p class="meta">Expedia Group · 2025–present</p>
+                <h3>Conversational memory</h3>
+                <p class="mark-name">Retrieve and Act</p>
+              </div>
+            </div>
+            <div class="case-body">
+              <h4>Problem</h4>
+              <p>
+                An AI travel assistant that moves across properties needs to remember what the person already said, or the
+                next turn starts from nothing.
+              </p>
+              <h4>Decision</h4>
+              <p>
+                I designed and shipped a cross-property conversational memory service for that assistant, so later turns
+                can retrieve the earlier context and act on it.
+              </p>
+              <h4>What I checked</h4>
+              <p>
+                The service is in production. Alongside it I built LLM-as-Judge evaluation and trace analysis used across
+                agentic products, so failures in retrieval or action show up before a change ships.
+              </p>
+            </div>
+          </li>
+        </ol>
       </section>
 
       <section class="section wrap" id="experience" aria-labelledby="experience-title">
         <h2 id="experience-title">Experience</h2>
         <ol class="job-list">
           <li class="job">
-            <p class="meta">Jun 2025 – present · London</p>
-            <h3>Expedia Group</h3>
-            <p class="role-line">Machine Learning Scientist III, Agentic AI Experiences</p>
-            <ul>
-              <li>Owned post-training and evaluation of EG-LLM, Expedia’s first in-house lodging LLM: continued pre-training, SFT, DPO and model merging.</li>
-              <li>Built LLM-as-Judge evaluation and trace analysis used across agentic products, and shipped a cross-property conversational memory service for an AI travel assistant. Lodging search-ranking modelling. Won the 2025 Expedia Group Global Hackathon.</li>
-            </ul>
+            <details open>
+              <summary>
+                <p class="meta">Jun 2025 – present · London</p>
+                <h3>Expedia Group</h3>
+                <p class="role-line">Machine Learning Scientist III, Agentic AI Experiences</p>
+              </summary>
+              <ul>
+                <li>
+                  Owned post-training and evaluation of EG-LLM, Expedia’s first in-house lodging LLM: continued
+                  pre-training, SFT, DPO and model merging.
+                </li>
+                <li>
+                  Built LLM-as-Judge evaluation and trace analysis used across agentic products, and shipped a
+                  cross-property conversational memory service for an AI travel assistant. Lodging search-ranking
+                  modelling. Won the 2025 Expedia Group Global Hackathon.
+                </li>
+              </ul>
+            </details>
           </li>
           <li class="job">
-            <p class="meta">Sep 2023 – May 2025 · London</p>
-            <h3>Flo Health</h3>
-            <p class="role-line">Senior Machine Learning Engineer</p>
-            <ul>
-              <li>Deep-learning lifetime-value models: 11% Weighted MAPE gain on Android country cohorts, and 29% on web campaign spend.</li>
-            </ul>
+            <details>
+              <summary>
+                <p class="meta">Sep 2023 – May 2025 · London</p>
+                <h3>Flo Health</h3>
+                <p class="role-line">Senior Machine Learning Engineer</p>
+              </summary>
+              <ul>
+                <li>
+                  Deep-learning lifetime-value models: 11% Weighted MAPE gain on Android country cohorts, and 29% on web
+                  campaign spend.
+                </li>
+              </ul>
+            </details>
           </li>
           <li class="job">
-            <p class="meta">Jan 2022 – Sep 2023 · Bristol</p>
-            <h3>Cookpad</h3>
-            <p class="role-line">Machine Learning Engineer, Search and Recommendation</p>
-            <ul>
-              <li>Learning to Boost: pairwise learning-to-rank for Elasticsearch boosts, +10% search relevance. Two-stage recipe recommendations, +15% CTR.</li>
-              <li>Multilingual SPLADE for low-hit queries, and GPT-3.5 extraction of ingredients, tools and dishes from recipes and queries.</li>
-            </ul>
+            <details>
+              <summary>
+                <p class="meta">Jan 2022 – Sep 2023 · Bristol</p>
+                <h3>Cookpad</h3>
+                <p class="role-line">Machine Learning Engineer, Search and Recommendation</p>
+              </summary>
+              <ul>
+                <li>
+                  Learning to Boost: pairwise learning-to-rank for Elasticsearch boosts, +10% search relevance. Two-stage
+                  recipe recommendations, +15% CTR.
+                </li>
+                <li>
+                  Multilingual SPLADE for low-hit queries, and GPT-3.5 extraction of ingredients, tools and dishes from
+                  recipes and queries.
+                </li>
+              </ul>
+            </details>
           </li>
           <li class="job">
-            <p class="meta">Sep 2021 – Dec 2021 · London</p>
-            <h3>Huawei Technologies R&amp;D UK</h3>
-            <p class="role-line">ML Engineer, Recommendation Systems · part-time contract</p>
-            <ul>
-              <li>Lift model for similar-app recommendations in the AppGallery Guess You Like module, Europe.</li>
-            </ul>
+            <details>
+              <summary>
+                <p class="meta">Sep 2021 – Dec 2021 · London</p>
+                <h3>Huawei Technologies R&amp;D UK</h3>
+                <p class="role-line">ML Engineer, Recommendation Systems · part-time contract</p>
+              </summary>
+              <ul>
+                <li>Lift model for similar-app recommendations in the AppGallery Guess You Like module, Europe.</li>
+              </ul>
+            </details>
           </li>
           <li class="job">
-            <p class="meta">Dec 2018 – Aug 2021 · Karachi</p>
-            <h3>Alibaba Group</h3>
-            <p class="role-line">Senior Data Scientist, Search and Recommendation</p>
-            <ul>
-              <li>Led a team of 3. Storefront ranking +16% CTR. Home-page learning-to-rank +20% CTR and +5% GMV.</li>
-              <li>Personalised recall cut the no-result rate by 20%. Query rewrite cut it by a further 24%.</li>
-            </ul>
+            <details>
+              <summary>
+                <p class="meta">Dec 2018 – Aug 2021 · Karachi</p>
+                <h3>Alibaba Group</h3>
+                <p class="role-line">Senior Data Scientist, Search and Recommendation</p>
+              </summary>
+              <ul>
+                <li>Led a team of 3. Storefront ranking +16% CTR. Home-page learning-to-rank +20% CTR and +5% GMV.</li>
+                <li>Personalised recall cut the no-result rate by 20%. Query rewrite cut it by a further 24%.</li>
+              </ul>
+            </details>
           </li>
           <li class="job">
-            <p class="meta">Jun 2018 – Dec 2018 · Karachi</p>
-            <h3>FetchSky</h3>
-            <p class="role-line">Associate Data Scientist</p>
-            <ul>
-              <li>Hybrid recommender for the Peekaboo Guru app, +20% CTR.</li>
-            </ul>
+            <details>
+              <summary>
+                <p class="meta">Jun 2018 – Dec 2018 · Karachi</p>
+                <h3>FetchSky</h3>
+                <p class="role-line">Associate Data Scientist</p>
+              </summary>
+              <ul>
+                <li>Hybrid recommender for the Peekaboo Guru app, +20% CTR.</li>
+              </ul>
+            </details>
           </li>
         </ol>
       </section>
 
-      <section class="section wrap" id="skills" aria-labelledby="skills-title">
-        <h2 id="skills-title">Skills</h2>
-        <dl class="skills">
-          <div>
-            <dt>Agentic and LLM</dt>
-            <dd>LangGraph, Strands, vLLM, TRL, Unsloth, Axolotl, LangFuse, LangSmith</dd>
+      <section class="section wrap" id="retrieval" aria-labelledby="retrieval-title">
+        <h2 id="retrieval-title">How retrieval works</h2>
+        <div class="retrieval-copy">
+          <p>
+            My Glasgow dissertation asked how far a single [CLS] vector can stand in for ColBERT’s per-token vectors. The
+            toy below is the same idea, drawn as plates: a query, a few notes, and a score from token overlap. It is not a
+            trained model.
+          </p>
+        </div>
+        <div class="ranker plate-demo" data-ranker>
+          <div class="ranker-stage">
+            <p class="kicker">Late interaction</p>
+            <ul class="query-line" data-query-tokens aria-label="Query tokens"></ul>
+            <ol class="results" data-results aria-label="Ranked documents"></ol>
           </div>
-          <div>
-            <dt>Search and recommendation</dt>
-            <dd>Learning to rank, dense and sparse retrieval, two-stage recommendation, Elasticsearch</dd>
+          <div class="ranker-controls">
+            <div>
+              <span class="control-label" id="query-label">Query</span>
+              <div class="query-picks" data-query-picks role="group" aria-labelledby="query-label"></div>
+            </div>
+            <div class="storage-row">
+              <label class="control-label" for="keep">Document tokens kept</label>
+              <input id="keep" data-keep type="range" min="1" max="14" value="14" />
+              <p class="meta" data-keep-value>all tokens</p>
+            </div>
+            <p class="hint">Slide to 1 for a single [CLS] vector. Matching tokens are underlined. Dropped tokens are struck through.</p>
+            <p class="status" data-status></p>
+            <p class="visually-hidden" data-live aria-live="polite"></p>
           </div>
-          <div>
-            <dt>Core</dt>
-            <dd>Python, PyTorch, PySpark, AWS, Databricks</dd>
-          </div>
-        </dl>
+        </div>
       </section>
 
       <section class="section wrap" id="writing" aria-labelledby="writing-title">
         <h2 id="writing-title">Writing</h2>
         <ul class="write-list">
-          <li>
-            <p class="meta">Substack · Feb 2026</p>
-            <h3>
-              <a href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually"
-                >Agentic Engineering: What Actually Works After Hundreds of Sessions</a
-              >
-            </h3>
+          <li class="write-item">
+            <svg class="write-diagram" viewBox="0 0 72 56" aria-hidden="true">
+              <rect x="6" y="8" width="60" height="10" rx="2"></rect>
+              <rect x="6" y="23" width="60" height="10" rx="2"></rect>
+              <rect class="fill" x="6" y="38" width="36" height="10" rx="2"></rect>
+            </svg>
+            <div>
+              <p class="meta">Substack · 12 Feb 2026 · External</p>
+              <h3>
+                <a
+                  href="https://muhammadhammadkhan.substack.com/p/agentic-engineering-what-actually"
+                  rel="noopener noreferrer"
+                  >Agentic Engineering: What Actually Works After Hundreds of Sessions</a
+                >
+              </h3>
+            </div>
           </li>
-          <li>
-            <p class="meta">Cookpad · Dec 2022</p>
-            <h3>
-              <a href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38"
-                >Learning to Boost: Query-time relevance signal boosting at Cookpad</a
-              >
-            </h3>
+          <li class="write-item">
+            <svg class="write-diagram" viewBox="0 0 72 56" aria-hidden="true">
+              <rect x="8" y="10" width="24" height="36" rx="2"></rect>
+              <rect x="40" y="10" width="24" height="36" rx="2"></rect>
+              <path d="M32 28 H40"></path>
+              <rect class="fill" x="44" y="22" width="16" height="12" rx="2"></rect>
+            </svg>
+            <div>
+              <p class="meta">Cookpad engineering blog · 12 Dec 2022 · External</p>
+              <h3>
+                <a
+                  href="https://sourcediving.com/learning-to-boost-query-time-relevance-signal-boosting-cookpad-6af9eb206f38"
+                  rel="noopener noreferrer"
+                  >Learning to Boost: Query-time relevance signal boosting @ Cookpad</a
+                >
+              </h3>
+            </div>
           </li>
-          <li>
-            <p class="meta">Medium · Jul 2022</p>
-            <h3>
-              <a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626">Neural-IR Models</a>
-            </h3>
-          </li>
-        </ul>
-        <ul class="post-list" data-posts>
-          <li class="post-item">
-            <div class="post-head">
-              <h3>Sorting algorithms, interactively</h3>
-              <span class="meta">Coming soon</span>
+          <li class="write-item">
+            <svg class="write-diagram" viewBox="0 0 72 56" aria-hidden="true">
+              <rect x="6" y="8" width="60" height="8" rx="2"></rect>
+              <rect x="6" y="24" width="44" height="8" rx="2"></rect>
+              <rect class="fill" x="6" y="40" width="28" height="8" rx="2"></rect>
+            </svg>
+            <div>
+              <p class="meta">Medium · 18 Jul 2022 · External</p>
+              <h3>
+                <a href="https://medium.com/@mhammadkhan/neural-re-ranking-models-c0a67278f626" rel="noopener noreferrer"
+                  >Neural-IR Models</a
+                >
+              </h3>
             </div>
           </li>
         </ul>
@@ -208,14 +419,26 @@
         <h2 id="education-title">Education</h2>
         <ul class="edu-list">
           <li class="edu-item">
-            <p class="meta">2021–2022 · Distinction</p>
-            <h3>MSc Data Science, University of Glasgow</h3>
+            <div class="case-head">
+              <svg class="mark" viewBox="0 0 28 28" role="img" aria-label="Retrieve">
+                <rect class="on" x="4" y="4" width="20" height="5" rx="1"></rect>
+                <rect x="4" y="11.5" width="20" height="5" rx="1"></rect>
+                <rect x="4" y="19" width="20" height="5" rx="1"></rect>
+              </svg>
+              <div>
+                <p class="meta">2021–2022 · Distinction</p>
+                <h3>MSc Data Science, University of Glasgow</h3>
+                <p class="mark-name">Retrieve</p>
+              </div>
+            </div>
             <p>
               Dissertation on effective [CLS] token representation for ColBERT.
               <a
                 href="https://github.com/hammadkhann/Effective-CLS-Token-Representation-for-ColBERT-A-Step-Towards-Reducing-the-Storage-Cost"
+                rel="noopener noreferrer"
                 >Repository</a
-              >.
+              >
+              · External.
             </p>
           </li>
           <li class="edu-item">
@@ -232,10 +455,12 @@
       <section class="section wrap" id="links" aria-labelledby="links-title">
         <h2 id="links-title">Links</h2>
         <ul class="link-list">
-          <li><a rel="me" href="https://www.linkedin.com/in/muhammad-hammad-khann">LinkedIn</a></li>
-          <li><a rel="me" href="https://x.com/hammad_khan23">X</a></li>
-          <li><a rel="me" href="https://huggingface.co/mhammadkhan">Hugging Face</a></li>
-          <li><a rel="me" href="https://github.com/hammadkhann">GitHub</a></li>
+          <li><a rel="me noopener noreferrer" href="https://www.linkedin.com/in/muhammad-hammad-khann">LinkedIn</a></li>
+          <li><a rel="me noopener noreferrer" href="https://x.com/hammad_khan23">X</a></li>
+          <li><a rel="me noopener noreferrer" href="https://muhammadhammadkhan.substack.com">Substack</a></li>
+          <li><a rel="me noopener noreferrer" href="https://medium.com/@mhammadkhan">Medium</a></li>
+          <li><a rel="me noopener noreferrer" href="https://huggingface.co/mhammadkhan">Hugging Face</a></li>
+          <li><a rel="me noopener noreferrer" href="https://github.com/hammadkhann">GitHub</a></li>
         </ul>
       </section>
     </main>
@@ -246,7 +471,7 @@
       </div>
     </footer>
 
+    <script src="/js/answer.js"></script>
     <script src="/js/ranker.js"></script>
-    <script src="/js/posts.js"></script>
   </body>
 </html>

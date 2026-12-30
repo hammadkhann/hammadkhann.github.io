@@ -12,7 +12,7 @@
         : "light";
   root.setAttribute("data-theme", theme);
   var initialMeta = document.querySelector('meta[name="theme-color"]');
-  if (initialMeta) initialMeta.setAttribute("content", theme === "dark" ? "#171512" : "#F2EEE6");
+  if (initialMeta) initialMeta.setAttribute("content", theme === "dark" ? "#10241F" : "#F0F1EA");
 
   function syncButton() {
     var btn = document.querySelector("[data-theme-toggle]");
@@ -28,7 +28,7 @@
       localStorage.setItem("theme", next);
     } catch (e) {}
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", next === "dark" ? "#171512" : "#F2EEE6");
+    if (meta) meta.setAttribute("content", next === "dark" ? "#10241F" : "#F0F1EA");
     syncButton();
   }
 

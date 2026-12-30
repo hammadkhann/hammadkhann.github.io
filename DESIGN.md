@@ -2,121 +2,99 @@
 
 Personal site for Muhammad Hammad Khan. Static HTML, CSS and vanilla JS, served from the repo root.
 
-## Positioning
-
-Senior Agentic AI Engineer, with about eight years in search and recommendation. The page should read as a senior engineer's site: one clear claim, then evidence.
-
-## Status
-
-Content, positioning, information architecture, and the audit of the first build are in place. Visual direction and the hero concept are provisional until the incoming design brief. The current paper, type and ranker are a working draft, not the locked look.
-
-## Audit of the first build
-
-Audited the merged `main` build locally. GitHub Pages was not serving https://hammadkhann.github.io at audit time, so the live URL could not be used. Viewports: 390px and 1440px, light and dark.
-
-| Location | Issue | Cause | Fix |
-| --- | --- | --- | --- |
-| Hero kicker, meta, OG card | Says Applied Scientist | First brief used that title | Hero, meta, OG and intro now say Senior Agentic AI Engineer |
-| Homepage | No experience, skills, or public writing | First brief asked for a short intro and repo list | Add reverse-chronological experience, a compact skills block, and verified writing links |
-| `index.html` hero | Name and ranker compete at 1440px | Two large objects share the first screen | Name and role stay the focal point; ranker is quieter and secondary |
-| `index.html` bio | Repeats the hero and ends on an interests list | Filler after a short first brief | One short intro paragraph, then experience |
-| `#work` | Repo list is the main proof | Career history was out of scope | Experience is the proof. Keep the ColBERT repo on the dissertation line |
-| Mobile header | Nav is a second row of four links | Fine at four items; a fifth would crowd | Keep four links: Experience, Writing, Education, Links |
-| Ranker controls | Bordered chips are louder than the ranking | Every control has a full border | Selected state uses the accent underline; unselected controls stay quiet |
-| Posts page | "Experiments" is as large as the homepage name | Page title reused the hero `h1` size | Inner pages keep the smaller page-title size |
-| Writing section | Only a coming-soon card | Public posts were not in the first brief | List the three verified posts, then the coming-soon interactive note |
-
-No blue-purple gradients, neon, glass, or drop shadows were present. Contrast, tap targets, and reduced motion already met the bar. Those stay.
+Direction: **The exploded answer.** An agent answers well only when it first retrieves the right material and then chooses among it. The homepage takes one invented request apart into Retrieve, Recommend and Act.
 
 ## Principles
 
-- One focal point: the name, then the role.
-- Evidence over decoration. Numbers only from the CV.
-- Whitespace separates sections. No cards, badges, or icon rows.
-- Hero concept is not locked. The current draft keeps a retrieval demo because it shows the search craft under the agentic work.
-- Reader-driven motion only.
+- Say the role in the first screen: Senior Agentic AI Engineer, London, eight years of search and recommendation.
+- Put the craft into one interaction. The rest of the page stays quiet and readable without it.
+- Career history is normal HTML. The illustration is labelled as invented sample data, not a live model and not an employer system.
+- One colour field, two typefaces, one accent.
+- Do not copy another person's signature detail. The three-plate mark belongs to this site.
 
 ## Don't
 
-- No hype words, testimonials, or invented metrics.
-- No phone, email, patent, or internal Expedia project names.
-- No "hotel" for EG-LLM. No TypeAhead. Alibaba Group, not a marketplace brand name.
-- No blue-purple gradients, neon, glassmorphism, or drop shadows.
-- No decorative icons, pill badges, or filler subtitles.
-- No pure `#000000` on `#FFFFFF`.
-- No autoplay motion.
-- One accent colour.
+- No chatbot window, typing effect, fake live log, glowing network, or 3D.
+- No autoplay. Nothing in the hero moves until the visitor acts.
+- No phone, email, patent, or internal Expedia project names or metrics.
+- No "hotel" for EG-LLM. No TypeAhead. Alibaba Group, not a marketplace brand.
+- No blue-purple gradients, neon, glass, or drop shadows.
+- No icon grids, pill badges, or filler subtitles.
+- Plate marks only where the mapping is true.
+- No demo posts. Writing lists only the three published external pieces.
 
 ## Type
 
-Self-hosted latin subsets. Root size 18px.
+Self-hosted.
 
-| Role | Face | Size | Weight | Notes |
-| --- | --- | --- | --- | --- |
-| Hero name | Fraunces | `clamp(2.75rem, 11vw, 5.25rem)` | 650 | Line-height 0.95, tracking -0.03em |
-| Role line | Figtree | 1.25rem | 500 | Under the name |
-| Section title | Fraunces | 1.75rem | 650 | |
-| Body | Figtree | 1.125rem | 400 | Line-height 1.6, measure ~65ch |
-| UI | Figtree | 1rem | 500 | At least 16px |
-| Meta, dates, rank | IBM Plex Mono | 0.8125rem | 500 | Tabular numbers |
+| Role | Face | Size | Notes |
+| --- | --- | --- | --- |
+| Name | Archivo, width 125, weight 750 | up to about 104px, line-height 0.9 | Hero |
+| Section title | Archivo, width 112, weight 700 | 2rem | |
+| UI and short text | Archivo, normal width | 1rem to 1.125rem | Tabular figures for numbers |
+| Case studies and long text | Literata | 1.125rem, line-height 1.6 | Measure about 65ch |
+| Meta | Archivo | 0.8125rem | Secondary colour |
 
 ## Colour
 
-60-30-10. Warm paper, ink, one brick accent.
+Hero field `#143D36`, hero text `#F1F2E8`, secondary hero text `#C3D2C9`.
 
-Light: background `#F2EEE6`, ink `#1C1915`, secondary `#5C564C`, hairline `#D4CDBF`, accent `#9C2F1B`.
+Light page `#F0F1EA`, ink `#19302B`, secondary `#4B5D55`.
 
-Dark: background `#171512`, ink `#EDE6D8`, secondary `#B7AFA2`, hairline `#3A342C`, accent `#E08A72`.
+Dark page `#10241F`, ink `#F1F2E8`, secondary `#C3D2C9`. The hero field stays pine.
 
-Body contrast at least 4.5:1. Large headings at least 3:1. Rank and match are also shown with numbers and underlines.
+Only accent `#F2C94C`, for the chosen path and active states. Dark text `#143D36` sits on the accent. Selected items on the light page use `#143D36`.
 
 ## Space and shape
 
-- 8px grid.
-- Page padding 20px mobile, 32px from 720px. Max width 68rem.
-- Between sections 64px mobile, 96px desktop. Within a role, 8px.
-- Radius 2px. Hit targets at least 44×44px.
-- Experience rows: date column, then role. Stack on small screens.
+- 8px grid. Max width 1200px.
+- Page padding 20px mobile, 32px from 720px.
+- 96–128px between desktop sections. 64px on small screens.
+- Radius 3px.
+- Hit targets at least 44×44px.
+- Hero diagram keeps a reserved height so taking the answer apart does not shift the page.
 
 ## Layout
 
-Left aligned. Mobile first.
+Top bar: Hammad Khan; Work, Experience, Writing, Links.
 
-1. Header: wordmark, Experience, Writing, Education, Links, theme.
-2. Hero: name, role, one sentence, then the ranker.
-3. Short intro.
-4. Experience, reverse chronological.
-5. Skills, three plain groups.
-6. Writing: public posts, then the on-site list.
-7. Education and the ICMLSC 2019 paper.
-8. Links.
+1. Hero: pine field. Name and title first on mobile. Diagram beside the name from 900px.
+2. Three case studies: Problem, Decision, What I checked.
+3. Experience: compact list. Newest role open. Older roles in native `details`.
+4. How retrieval works: the ColBERT token demo, drawn as plates.
+5. Writing: three external posts, newest first, each with a small diagram and marked External.
+6. Education and links, including Substack and Medium.
 
-From 900px the hero is two columns: identity left, ranker right. Ranker controls stay under the visual.
+## Hero interaction
 
-## Components
+The first view is the finished answer to “Dinner tonight, nothing fussy.” With no extra constraint, the plan is roast chicken. Vegetarian or no-oven moves it to mushroom risotto. Under an hour moves it to sheet-pan salmon.
 
-- Experience item: dates, employer, role, place, one or two highlights.
-- Skills: group label, then a plain sentence of tools. No chips.
-- Writing item: title link, source and date in meta.
-- Ranker: query tokens, ranked documents, controls below.
+**Take it apart** separates three SVG plates:
+
+- Retrieve: candidate notes, matched words marked.
+- Recommend: the same notes reordered after a constraint.
+- Act: the plan, and a check that drops an option that breaks a constraint.
+
+Constraint chips sit under the diagram: vegetarian, no oven, under an hour. They move items between layers. The sample request is a kitchen listing, not a travel product.
+
+On small screens the three stages are a vertical list.
+
+The caption says the illustration is hand-built, uses invented sample listings, and is not a live model or an Expedia system.
 
 ## Motion
 
-- Ranker reorder: Web Animations API, `transform` only, 280ms, `cubic-bezier(0.2, 0.8, 0.2, 1)`.
-- Hover and focus change colour only.
-- `prefers-reduced-motion: reduce` skips movement.
-- No `requestAnimationFrame`. No canvas.
+- Plate separation uses the Web Animations API on `transform` and `opacity`, only after Take it apart.
+- `prefers-reduced-motion: reduce` switches states with no movement.
+- No `requestAnimationFrame`. No canvas. No library.
 
 ## Accessibility
 
-- Skip link, visible focus, labelled controls, live region for rank order.
-- Meaning is not carried by colour alone.
-- Theme follows `prefers-color-scheme`, then the stored choice.
+Skip link, visible focus, keyboard chips and buttons, live region for the plan. Meaning is not carried by colour alone: plates are named, rejected items say why.
 
-## Ranker
+## Case-study marks
 
-Provisional. The working draft is a toy late-interaction ranker: query tokens, overlap scoring, and a slider that collapses documents toward one `[CLS]` vector. Labelled as token overlap, not a trained model. This may change when the design brief arrives.
-
-## Posts
-
-On-site interactive pieces live at `/posts/<slug>/index.html`. The list is `/posts/posts.json`. Public essays are linked from the homepage and `/posts/`.
+- Learning to Boost: Recommend.
+- Search recall at Alibaba Group: Retrieve.
+- Conversational memory: Retrieve and Act.
+- ColBERT dissertation: Retrieve.
+- EG-LLM has no plate mark. Post-training is not one of the three plates.
