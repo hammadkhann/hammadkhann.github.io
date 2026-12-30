@@ -111,7 +111,7 @@
       if (y < r.top || y > r.bottom) return;
       pointer.x = (x - r.left) / r.width;
       pointer.y = 1 - (y - r.top) / r.height;
-      if (!reduced) {
+      if (!reduced && window.innerWidth >= 720) {
         title.style.transform = "translate(" + ((pointer.x - 0.5) * 10) + "px," + ((0.5 - pointer.y) * 6) + "px)";
         title.style.fontStretch = (112 + pointer.x * 22) + "%";
       }
