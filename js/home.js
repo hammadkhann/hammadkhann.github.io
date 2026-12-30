@@ -7,10 +7,9 @@
     { name: "Huawei", tags: ["recommendation"], x: 0.2, y: 1.35, z: -0.7, href: "#job-huawei" },
     { name: "Cookpad", tags: ["retrieval", "ranking", "recommendation"], x: -0.4, y: -0.85, z: 0.8, href: "#job-cookpad" },
     { name: "Flo Health", tags: [], x: 1.65, y: -0.7, z: 0.35, href: "#job-flo" },
-    { name: "Expedia Group", tags: ["ranking", "agents", "post-training"], x: 1.15, y: 0.25, z: -0.45, href: "#job-expedia" },
+    { name: "Expedia Group", tags: ["agents", "post-training"], x: 1.15, y: 0.25, z: -0.45, href: "#job-expedia" },
     { name: "ColBERT", tags: ["retrieval", "ranking"], x: -0.85, y: 0.05, z: 1.25, href: "#work-colbert" },
     { name: "Learning to Boost", tags: ["ranking", "recommendation"], x: -0.15, y: -1.45, z: 0.15, href: "#work-boost" },
-    { name: "Diet labels", tags: ["retrieval"], x: 1.45, y: 1.05, z: 0.2, href: "#work-diet" },
     { name: "retrieval", tags: ["retrieval"], topic: true, x: -1.1, y: -0.15, z: 0.55 },
     { name: "ranking", tags: ["ranking"], topic: true, x: 0.15, y: 0.55, z: -0.2 },
     { name: "agents", tags: ["agents"], topic: true, x: 1.0, y: 0.85, z: -0.9 },
@@ -24,6 +23,7 @@
     if (!canvas || !title) return;
     var gl = canvas.getContext("webgl", { antialias: false, alpha: false });
     var pointer = { x: 0.5, y: 0.4 };
+    var target = { x: 0.5, y: 0.4 };
     var visible = true;
     var start = performance.now();
 
@@ -99,18 +99,27 @@
 
     function tick(now) {
       if (!visible) return;
+      if (!reduced) {
+        pointer.x += (target.x - pointer.x) * 0.14;
+        pointer.y += (target.y - pointer.y) * 0.14;
+      }
       draw(now || performance.now());
+      if (!reduced && window.innerWidth >= 720) {
+        title.style.transform = "translate(" + ((pointer.x - 0.5) * 10) + "px," + ((0.5 - pointer.y) * 6) + "px)";
+        title.style.fontStretch = (112 + pointer.x * 22) + "%";
+      }
       if (!reduced) requestAnimationFrame(tick);
     }
 
     function move(x, y) {
       var r = canvas.getBoundingClientRect();
       if (y < r.top || y > r.bottom) return;
-      pointer.x = (x - r.left) / r.width;
-      pointer.y = 1 - (y - r.top) / r.height;
-      if (!reduced && window.innerWidth >= 720) {
-        title.style.transform = "translate(" + ((pointer.x - 0.5) * 10) + "px," + ((0.5 - pointer.y) * 6) + "px)";
-        title.style.fontStretch = (112 + pointer.x * 22) + "%";
+      target.x = (x - r.left) / r.width;
+      target.y = 1 - (y - r.top) / r.height;
+      if (reduced) {
+        pointer.x = target.x;
+        pointer.y = target.y;
+        draw(performance.now());
       }
     }
 
@@ -145,6 +154,7 @@
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
     var pointer = { x: 0.5, y: 0.55 };
+    var target = { x: 0.5, y: 0.55 };
     var visible = true;
     var rotY = 0.4;
 
@@ -202,7 +212,11 @@
 
     function tick() {
       if (!visible) return;
-      if (!reduced) rotY += 0.0018;
+      if (!reduced) {
+        rotY += 0.0018;
+        pointer.x += (target.x - pointer.x) * 0.14;
+        pointer.y += (target.y - pointer.y) * 0.14;
+      }
       draw();
       if (!reduced) requestAnimationFrame(tick);
     }
@@ -210,9 +224,13 @@
     window.addEventListener("pointermove", function (e) {
       var r = canvas.getBoundingClientRect();
       if (e.clientY < r.top || e.clientY > r.bottom) return;
-      pointer.x = (e.clientX - r.left) / r.width;
-      pointer.y = (e.clientY - r.top) / r.height;
-      if (reduced) draw();
+      target.x = (e.clientX - r.left) / r.width;
+      target.y = (e.clientY - r.top) / r.height;
+      if (reduced) {
+        pointer.x = target.x;
+        pointer.y = target.y;
+        draw();
+      }
     }, { passive: true });
     window.addEventListener("scroll", function () { if (visible) draw(); }, { passive: true });
     if ("IntersectionObserver" in window) {
@@ -232,11 +250,13 @@
     var hits = document.getElementById("hits");
     if (!canvas) return;
     var ctx = canvas.getContext("2d");
-    var rotX = 0.32, rotY = 0.55, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0;
+    var rotX = 0.32, rotY = 0.55, dragging = false, lastX = 0, lastY = 0, downX = 0, downY = 0, lastMove = 0;
+    var velX = 0, velY = 0;
     var active = "";
     var hover = null;
     var visible = true;
     var labelCount = 0;
+    var pulls = {};
 
     function resize() {
       var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -252,8 +272,14 @@
     }
 
     function project(p) {
-      var pull = active && matches(p, active) ? 0.62 : 0;
-      return projectPoint(p, rotX, rotY, canvas.clientWidth, canvas.clientHeight, pull);
+      var key = p.name;
+      var want = active && matches(p, active) ? 0.62 : 0;
+      if (reduced) pulls[key] = want;
+      else {
+        if (pulls[key] == null) pulls[key] = 0;
+        pulls[key] += (want - pulls[key]) * 0.18;
+      }
+      return projectPoint(p, rotX, rotY, canvas.clientWidth, canvas.clientHeight, pulls[key]);
     }
 
     function overlaps(a, b) {
@@ -349,19 +375,27 @@
 
     canvas.addEventListener("pointerdown", function (e) {
       dragging = true;
+      velX = 0;
+      velY = 0;
       lastX = e.clientX;
       lastY = e.clientY;
       downX = e.clientX;
       downY = e.clientY;
+      lastMove = performance.now();
       canvas.setPointerCapture(e.pointerId);
     });
     canvas.addEventListener("pointermove", function (e) {
       var rect = canvas.getBoundingClientRect();
       if (dragging) {
-        rotY += (e.clientX - lastX) * 0.008;
-        rotX += (e.clientY - lastY) * 0.008;
+        var dx = e.clientX - lastX;
+        var dy = e.clientY - lastY;
+        rotY += dx * 0.008;
+        rotX += dy * 0.008;
+        velY = dx * 0.008;
+        velX = dy * 0.008;
         lastX = e.clientX;
         lastY = e.clientY;
+        lastMove = performance.now();
         draw();
         return;
       }
@@ -372,7 +406,13 @@
     canvas.addEventListener("pointerup", function (e) {
       var moved = Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY);
       dragging = false;
+      if (reduced || performance.now() - lastMove > 50) {
+        velX = 0;
+        velY = 0;
+      }
       if (moved > 6) return;
+      velX = 0;
+      velY = 0;
       var rect = canvas.getBoundingClientRect();
       var best = nearest(e.clientX - rect.left, e.clientY - rect.top);
       if (!best) return;
@@ -380,14 +420,26 @@
       if (best.tags.length === 1) setQuery(best.tags[0]);
       else draw();
     });
-    canvas.addEventListener("pointercancel", function () { dragging = false; });
+    canvas.addEventListener("pointercancel", function () {
+      dragging = false;
+      velX = 0;
+      velY = 0;
+    });
     document.querySelectorAll("[data-chip]").forEach(function (btn) {
       btn.addEventListener("click", function () { setQuery(btn.getAttribute("data-chip")); });
     });
 
     function tick() {
       if (!visible) return;
-      if (!reduced && !dragging) rotY += 0.0024;
+      if (!reduced && !dragging) {
+        rotY += velY;
+        rotX += velX;
+        velY *= 0.92;
+        velX *= 0.92;
+        if (Math.abs(velY) < 0.00015) velY = 0;
+        if (Math.abs(velX) < 0.00015) velX = 0;
+        if (!velX && !velY) rotY += 0.0024;
+      }
       draw();
       if (!reduced) requestAnimationFrame(tick);
     }
@@ -407,7 +459,7 @@
 
   function startMotion() {
     if (!("IntersectionObserver" in window)) {
-      document.querySelectorAll(".fig, h2").forEach(function (el) { el.classList.add("in"); });
+      document.querySelectorAll(".fig").forEach(function (el) { el.classList.add("in"); });
       return;
     }
     var io = new IntersectionObserver(function (entries) {
@@ -415,7 +467,7 @@
         if (entry.isIntersecting) entry.target.classList.add("in");
       });
     }, { threshold: 0.2 });
-    document.querySelectorAll(".fig, h2").forEach(function (el) { io.observe(el); });
+    document.querySelectorAll(".fig").forEach(function (el) { io.observe(el); });
   }
 
   startShader();
